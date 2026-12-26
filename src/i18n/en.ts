@@ -24,7 +24,7 @@ export const en: typeof fr = {
     sourceCode: "Source code",
     requirements: "Free and open source. macOS 14 or later, Apple Silicon. Interface in French.",
     screenshot:
-      "The Nucleus uninstaller: the list of applications on the left, and leftover files ranked by confidence level on the right",
+      "The Nucleus uninstaller: an application's leftover files, ranked by confidence level",
   },
   navigation: {
     features: "Features",
@@ -63,7 +63,8 @@ export const en: typeof fr = {
       system: {
         title: "System and startup",
         description: "Take back control of what launches and what takes up space.",
-        screenshot: "Developer tool caches with their size, and the space used by Docker",
+        screenshot:
+          "The project dependencies Nucleus can clean, with their size and the date the project was last modified",
       },
       homebrew: {
         title: "Homebrew",
@@ -92,7 +93,8 @@ export const en: typeof fr = {
       },
       startup: {
         title: "Startup items",
-        description: "Disable what launches in the background without telling you.",
+        description:
+          "See who published what launches in the background, disable it and get notified of new items.",
       },
       extensions: {
         title: "Extensions and plugins",
@@ -100,7 +102,12 @@ export const en: typeof fr = {
       },
       caches: {
         title: "Caches and disk space",
-        description: "Clean Xcode, npm, pip, Cargo, Gradle or Docker without touching your projects.",
+        description: "Clean the caches of your applications, Xcode, npm, pip, Cargo, Gradle or Docker.",
+      },
+      projects: {
+        title: "Project dependencies",
+        description:
+          "Find the node_modules, .venv, target and .build folders that your tools can recreate.",
       },
       packages: {
         title: "Packages and casks",
@@ -201,6 +208,11 @@ export const en: typeof fr = {
         question: "Can I recover a file deleted by mistake?",
         answer:
           "Yes, as long as the Trash has not been emptied. The history keeps a record of every deletion and puts the files back in place. However, what Homebrew and Docker clean up is permanently deleted.",
+      },
+      {
+        question: "Can Nucleus delete my code?",
+        answer:
+          "In your projects, it only offers the node_modules, .venv, target and .build folders. There must be a lockfile to recreate them, and Git must not track them. Nothing is selected by default, and everything goes through the Trash.",
       },
       {
         question: "Why does macOS block the first launch?",

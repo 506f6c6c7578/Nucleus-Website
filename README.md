@@ -55,6 +55,8 @@ Un texte absent d'une des deux langues interrompt la construction.
 
 Les captures montrent des applications fictives. Gardez cette règle : une capture réelle révélerait les logiciels installés sur votre Mac. Astro crée les versions AVIF et WebP à partir des fichiers PNG.
 
+Chaque capture a une version recadrée pour les téléphones, du même nom, dans [mobile/](src/assets/screenshots/mobile/). Mettez les deux à jour ensemble.
+
 Le bouton de téléchargement mène toujours à la dernière version publiée sur GitHub. Une nouvelle version de Nucleus ne demande donc aucune modification du site.
 
 ## Déployer avec Dokploy

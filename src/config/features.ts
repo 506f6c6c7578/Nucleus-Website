@@ -4,6 +4,7 @@ import {
   Boxes,
   FileCog,
   FileText,
+  FolderCode,
   FolderSearch,
   Hand,
   HardDrive,
@@ -15,6 +16,9 @@ import {
   Workflow,
 } from "@lucide/astro";
 import dependencies from "@/assets/screenshots/dependencies.png";
+import mobileDependencies from "@/assets/screenshots/mobile/dependencies.png";
+import mobileSignatures from "@/assets/screenshots/mobile/signatures.png";
+import mobileStorage from "@/assets/screenshots/mobile/storage.png";
 import signatures from "@/assets/screenshots/signatures.png";
 import storage from "@/assets/screenshots/storage.png";
 
@@ -28,15 +32,18 @@ export const featureGroups = [
   {
     id: "system",
     screenshot: storage,
+    mobileScreenshot: mobileStorage,
     features: [
       { id: "startup", icon: Power },
       { id: "extensions", icon: Puzzle },
       { id: "caches", icon: HardDrive },
+      { id: "projects", icon: FolderCode },
     ],
   },
   {
     id: "homebrew",
     screenshot: dependencies,
+    mobileScreenshot: mobileDependencies,
     features: [
       { id: "packages", icon: Package },
       { id: "dependencies", icon: Workflow },
@@ -47,6 +54,7 @@ export const featureGroups = [
   {
     id: "audit",
     screenshot: signatures,
+    mobileScreenshot: mobileSignatures,
     features: [
       { id: "privacy", icon: Hand },
       { id: "signatures", icon: BadgeCheck },
@@ -56,6 +64,7 @@ export const featureGroups = [
 ] as const satisfies {
   id: string;
   screenshot: ImageMetadata;
+  mobileScreenshot: ImageMetadata;
   features: { id: string; icon: typeof Power }[];
 }[];
 

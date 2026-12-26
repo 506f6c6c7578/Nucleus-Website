@@ -32,7 +32,7 @@ export const fr = {
     sourceCode: "Code source",
     requirements: "Gratuit et open source. macOS 14 ou plus récent, Apple Silicon.",
     screenshot:
-      "Le désinstalleur de Nucleus\u00a0: à gauche la liste des applications, à droite les fichiers résiduels classés par niveau de certitude",
+      "Le désinstalleur de Nucleus\u00a0: les fichiers résiduels d'une application, classés par niveau de certitude",
   },
   navigation: {
     features: "Fonctionnalités",
@@ -72,7 +72,7 @@ export const fr = {
         title: "Système et démarrage",
         description: "Reprenez la main sur ce qui se lance et sur ce qui prend de la place.",
         screenshot:
-          "Les caches des outils de développement avec leur taille, et l'espace utilisé par Docker",
+          "Les dépendances de projets que Nucleus peut nettoyer, avec leur taille et la date de modification du projet",
       },
       homebrew: {
         title: "Homebrew",
@@ -101,7 +101,8 @@ export const fr = {
       },
       startup: {
         title: "Éléments de démarrage",
-        description: "Désactivez ce qui se lance en arrière-plan sans vous le dire.",
+        description:
+          "Voyez qui a publié ce qui se lance en arrière-plan, désactivez-le et soyez prévenu des ajouts.",
       },
       extensions: {
         title: "Extensions et plugins",
@@ -109,7 +110,12 @@ export const fr = {
       },
       caches: {
         title: "Caches et espace disque",
-        description: "Nettoyez Xcode, npm, pip, Cargo, Gradle ou Docker, sans toucher à vos projets.",
+        description: "Nettoyez les caches de vos applications, de Xcode, npm, pip, Cargo, Gradle ou Docker.",
+      },
+      projects: {
+        title: "Dépendances de projets",
+        description:
+          "Retrouvez les dossiers node_modules, .venv, target et .build que vos outils savent recréer.",
       },
       packages: {
         title: "Paquets et casks",
@@ -207,6 +213,11 @@ export const fr = {
         question: "Puis-je récupérer un fichier supprimé par erreur\u00a0?",
         answer:
           "Oui, tant que la Corbeille n'est pas vidée. L'historique de Nucleus garde la trace de chaque suppression et remet les fichiers à leur place. Ce que Homebrew et Docker nettoient est en revanche supprimé définitivement.",
+      },
+      {
+        question: "Nucleus peut-il supprimer mon code\u00a0?",
+        answer:
+          "Dans vos projets, il ne propose que les dossiers node_modules, .venv, target et .build. Il faut un fichier de verrouillage pour les recréer, et Git ne doit pas les suivre. Rien n'est coché d'avance, et tout passe par la Corbeille.",
       },
       {
         question: "Pourquoi macOS bloque-t-il la première ouverture\u00a0?",
