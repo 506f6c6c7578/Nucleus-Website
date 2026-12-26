@@ -1,0 +1,42 @@
+---
+import { ArrowUpRight, Download } from "@lucide/astro";
+import { buttonClass } from "@/components/ui/button";
+import Section from "@/components/ui/Section.astro";
+import { externalLink } from "@/config/links";
+import { site } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, description, steps, download, releases } = ui[locale].installation;
+---
+
+<Section id="installation" title={title} description={description}>
+  <ol class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+    {
+      steps.map((step, index) => (
+        <li class="rounded-lg border bg-card p-6 transition-colors hover:border-primary">
+          <span class="font-mono text-primary-bright" aria-hidden="true">
+            {index + 1}
+          </span>
+          <h3 class="mt-4 text-lg font-semibold">{step.title}</h3>
+          <p class="mt-2 text-pretty text-muted-foreground">{step.description}</p>
+        </li>
+      ))
+    }
+  </ol>
+  <div class="mt-10 flex flex-col gap-3 sm:flex-row" data-reveal>
+    <a href={site.download} {...externalLink} class:list={buttonClass()}>
+      <Download class="size-4" />
+      {download}
+    </a>
+    <a href={site.releases} {...externalLink} class:list={buttonClass({ variant: "outline" })}>
+      {releases}
+      <ArrowUpRight class="size-4" />
+    </a>
+  </div>
+</Section>

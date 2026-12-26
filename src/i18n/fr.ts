@@ -1,0 +1,247 @@
+import type { CertaintyId } from "@/config/certainty";
+import type { FeatureGroupId, FeatureId } from "@/config/features";
+import type { SectionId } from "@/config/navigation";
+import type { GuaranteeId } from "@/config/security";
+
+interface TitledText {
+  title: string;
+  description: string;
+}
+
+export const fr = {
+  languageName: "Version française",
+  ogLocale: "fr_FR",
+  a11y: {
+    skipToContent: "Aller au contenu",
+    mainNavigation: "Navigation principale",
+    menu: "Menu",
+    home: "Accueil",
+  },
+  home: {
+    title: "Nucleus | Désinstaller proprement ses applications sur Mac",
+    description:
+      "App macOS gratuite et open source\u00a0: désinstallez vos applications avec leurs fichiers, libérez de l'espace, gérez Homebrew et contrôlez votre sécurité.",
+  },
+  hero: {
+    titleLines: ["Vos apps s'en vont.", "Leurs fichiers aussi."],
+    intro:
+      "Mettre une application à la Corbeille laisse des caches, des réglages et des programmes de démarrage. Nucleus les retrouve, explique pourquoi chacun est concerné et vous laisse décider.",
+    download: "Télécharger pour Mac",
+    sourceCode: "Code source",
+    requirements: "Gratuit et open source. macOS 14 ou plus récent, Apple Silicon.",
+    screenshot:
+      "Le désinstalleur de Nucleus\u00a0: à gauche la liste des applications, à droite les fichiers résiduels classés par niveau de certitude",
+  },
+  navigation: {
+    features: "Fonctionnalités",
+    security: "Sécurité",
+    installation: "Installation",
+    faq: "Questions",
+  } satisfies Record<SectionId, string>,
+  certainty: {
+    title: "Chaque fichier doit prouver son lien",
+    description:
+      "Un nom de dossier ne suffit pas\u00a0: deux applications peuvent partager un éditeur ou un simple mot. Nucleus classe donc chaque fichier selon la preuve trouvée.",
+    diagram:
+      "Une application au centre et ses fichiers en orbite\u00a0: les liens certains sont les plus proches, les liens incertains les plus éloignés",
+    selected: "Coché d'avance",
+    unselected: "Jamais coché d'avance",
+    levels: {
+      certain: {
+        title: "Certain",
+        description:
+          "Identifiant exact de l'application, composant embarqué ou chemin déclaré par Homebrew.",
+      },
+      probable: {
+        title: "Probable",
+        description: "Nom exact de l'application ou composant commun à son éditeur.",
+      },
+      uncertain: {
+        title: "À vérifier vous-même",
+        description: "Simple lien avec le même éditeur. C'est à vous de trancher.",
+      },
+    } satisfies Record<CertaintyId, TitledText>,
+  },
+  features: {
+    title: "Tout l'entretien de votre Mac, au même endroit",
+    description: "Une seule application native, sans abonnement et sans ligne de commande.",
+    groups: {
+      system: {
+        title: "Système et démarrage",
+        description: "Reprenez la main sur ce qui se lance et sur ce qui prend de la place.",
+        screenshot:
+          "Les caches des outils de développement avec leur taille, et l'espace utilisé par Docker",
+      },
+      homebrew: {
+        title: "Homebrew",
+        description: "Le gestionnaire de paquets de macOS, avec une interface claire.",
+        screenshot: "Les paquets Homebrew qui dépendent d'openssl, présentés sous forme d'arbre",
+      },
+      audit: {
+        title: "Sécurité et audit",
+        description: "Sachez à qui vous faites confiance. Autorisations et signatures sont lues, jamais modifiées.",
+        screenshot: "La liste des applications avec leur éditeur et l'état de leur signature",
+      },
+    } satisfies Record<FeatureGroupId, TitledText & { screenshot: string }>,
+    items: {
+      uninstaller: {
+        title: "Désinstalleur",
+        description: "Supprime une application et les fichiers qu'elle a laissés derrière elle.",
+      },
+      orphans: {
+        title: "Fichiers orphelins",
+        description: "Retrouve ce qu'ont laissé des applications supprimées depuis longtemps.",
+      },
+      associations: {
+        title: "Associations",
+        description:
+          "Choisit l'application qui ouvre chaque type de fichier et répare le menu «\u00a0Ouvrir avec\u00a0».",
+      },
+      startup: {
+        title: "Éléments de démarrage",
+        description: "Désactivez ce qui se lance en arrière-plan sans vous le dire.",
+      },
+      extensions: {
+        title: "Extensions et plugins",
+        description: "Voyez les modules ajoutés au Finder, à Safari ou au système.",
+      },
+      caches: {
+        title: "Caches et espace disque",
+        description: "Nettoyez Xcode, npm, pip, Cargo, Gradle ou Docker, sans toucher à vos projets.",
+      },
+      packages: {
+        title: "Paquets et casks",
+        description: "Installez, mettez à jour et désinstallez en quelques clics.",
+      },
+      dependencies: {
+        title: "Dépendances",
+        description: "Comprenez pourquoi un paquet est installé et ce qui en a besoin.",
+      },
+      services: {
+        title: "Services et dépôts",
+        description: "Démarrez et arrêtez les services, gérez les dépôts tiers.",
+      },
+      profiles: {
+        title: "Profils",
+        description: "Exportez un Brewfile et retrouvez vos logiciels sur un autre Mac.",
+      },
+      privacy: {
+        title: "Confidentialité",
+        description: "Quelles applications ont accès au disque, à l'écran ou au clavier\u00a0?",
+      },
+      signatures: {
+        title: "Signatures",
+        description: "Identifiez l'éditeur d'une application et détectez une modification.",
+      },
+      quarantine: {
+        title: "Historique et quarantaine",
+        description: "Restaurez une suppression et retrouvez l'origine d'un téléchargement.",
+      },
+    } satisfies Record<FeatureId, TitledText>,
+  },
+  security: {
+    title: "Mieux vaut oublier un fichier qu'en supprimer un de trop",
+    description:
+      "Un outil qui supprime des fichiers doit mériter votre confiance. Voici les règles que Nucleus s'impose.",
+    guarantees: {
+      confirmation: {
+        title: "Vous décidez",
+        description:
+          "Rien n'est supprimé sans votre accord. Un mode simulation montre le résultat sans rien modifier.",
+      },
+      trash: {
+        title: "La Corbeille d'abord",
+        description:
+          "Vos fichiers y sont déplacés et se restaurent depuis l'historique, tant qu'elle n'est pas vidée.",
+      },
+      verification: {
+        title: "Deux vérifications",
+        description:
+          "Chaque chemin est contrôlé à l'analyse, puis juste avant l'action. S'il a changé, la suppression est refusée.",
+      },
+      sharedFiles: {
+        title: "Fichiers partagés protégés",
+        description: "Un fichier utilisé par une autre application est verrouillé ou masqué.",
+      },
+      updates: {
+        title: "Mises à jour signées",
+        description: "Une version modifiée est refusée avant même d'être ouverte.",
+      },
+      privacy: {
+        title: "Aucune donnée collectée",
+        description:
+          "Pas de compte, pas de statistiques. Nucleus ne contacte que GitHub, pour chercher ses mises à jour.",
+      },
+    } satisfies Record<GuaranteeId, TitledText>,
+    exception:
+      "Une exception\u00a0: Homebrew et Docker suppriment définitivement ce que vous leur demandez de nettoyer.",
+  },
+  installation: {
+    title: "Installé en une minute",
+    description:
+      "Nucleus n'est pas notarié par Apple, ce qui demande un compte développeur payant. macOS vous demandera donc de confirmer la première ouverture.",
+    steps: [
+      { title: "Téléchargez", description: "Récupérez le fichier .dmg de la dernière version sur GitHub." },
+      { title: "Glissez", description: "Ouvrez-le, puis déposez Nucleus dans le dossier Applications." },
+      { title: "Ouvrez", description: "Lancez Nucleus une première fois. macOS bloque l'ouverture, c'est normal." },
+      {
+        title: "Autorisez",
+        description:
+          "Dans Réglages Système > Confidentialité et sécurité, cliquez sur «\u00a0Ouvrir quand même\u00a0».",
+      },
+    ],
+    download: "Télécharger la dernière version",
+    releases: "Voir les nouveautés",
+  },
+  faq: {
+    title: "Questions fréquentes",
+    items: [
+      {
+        question: "Nucleus est-il vraiment gratuit\u00a0?",
+        answer:
+          "Oui, sans version payante ni publicité. Son code est public, sous licence MIT\u00a0: chacun peut le lire, le vérifier et le modifier.",
+      },
+      {
+        question: "Puis-je récupérer un fichier supprimé par erreur\u00a0?",
+        answer:
+          "Oui, tant que la Corbeille n'est pas vidée. L'historique de Nucleus garde la trace de chaque suppression et remet les fichiers à leur place. Ce que Homebrew et Docker nettoient est en revanche supprimé définitivement.",
+      },
+      {
+        question: "Pourquoi macOS bloque-t-il la première ouverture\u00a0?",
+        answer:
+          "Parce que l'application n'est pas notariée par Apple, un service réservé aux comptes développeur payants. Vous autorisez Nucleus une seule fois, dans les Réglages Système. Les mises à jour sont ensuite vérifiées avec une signature propre à Nucleus.",
+      },
+      {
+        question: "Dois-je lui donner l'accès complet au disque\u00a0?",
+        answer:
+          "Non, toutes les autorisations sont facultatives. Cet accès sert à nettoyer les conteneurs d'applications et à lire les autorisations que vous avez accordées. Sans lui, le reste fonctionne normalement.",
+      },
+      {
+        question: "Faut-il avoir Homebrew ou Docker\u00a0?",
+        answer: "Non. S'ils sont absents, seules leurs fonctions sont indisponibles.",
+      },
+      {
+        question: "Nucleus fonctionne-t-il sur un Mac Intel\u00a0?",
+        answer:
+          "Non. Il faut un Mac Apple Silicon (puce M1 ou plus récente) avec macOS 14 ou une version plus récente.",
+      },
+    ],
+  },
+  closing: {
+    title: "Prêt à faire le ménage\u00a0?",
+    description: "Commencez par une simulation\u00a0: vous verrez tout, sans rien supprimer.",
+  },
+  notFound: {
+    metaTitle: "Page introuvable | Nucleus",
+    title: "Aucun fichier résiduel ici",
+    description: "Cette page n'existe pas ou a changé d'adresse.",
+    action: "Revenir à l'accueil",
+  },
+  updatedAt: "Mise à jour\u00a0:",
+  footer: {
+    releases: "Nouveautés",
+    issues: "Signaler un problème",
+    sourceCode: "Code du site",
+    legal: "Mentions légales",
+  },
+};

@@ -1,0 +1,108 @@
+---
+import { Image } from "astro:assets";
+import icon from "@/assets/icon.png";
+import { certaintyLevels } from "@/config/certainty";
+
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+const center = 260;
+const firstRadius = 105;
+const radiusStep = 70;
+
+const toneClasses = {
+  certain: "stroke-certain fill-certain",
+  probable: "stroke-probable fill-probable",
+  uncertain: "stroke-uncertain fill-uncertain",
+};
+
+const orbits = certaintyLevels.map(({ id, score, files, isSelected }, index) => {
+  const radius = firstRadius + index * radiusStep;
+  return {
+    id,
+    score,
+    radius,
+    isSelected,
+    files: Array.from({ length: files }, (_, file) => {
+      const angle = (2 * Math.PI * file) / files + index * 1.9 + 0.6;
+      return {
+        x: Math.round(center + radius * Math.cos(angle)),
+        y: Math.round(center + radius * Math.sin(angle)),
+      };
+    }),
+  };
+});
+---
+
+<div role="img" aria-label={label} class="relative mx-auto w-full max-w-lg">
+  <svg viewBox={`0 0 ${center * 2} ${center * 2}`} class="h-auto w-full" aria-hidden="true">
+    {
+      orbits.map(({ id, score, radius, isSelected, files }) => (
+        <g class={toneClasses[id]}>
+          <circle cx={center} cy={center} r={radius} fill="none" stroke-opacity="0.35" />
+          <g class:list={["orbit", id]}>
+            {files.map(({ x, y }) => (
+              <circle cx={x} cy={y} r="9" stroke-width="2" class={isSelected ? undefined : "fill-background"} />
+            ))}
+          </g>
+          <rect
+            x={center - 30}
+            y={center - radius - 13}
+            width="60"
+            height="26"
+            rx="13"
+            stroke-opacity="0.5"
+            class="fill-background"
+          />
+          <text
+            x={center}
+            y={center - radius + 5}
+            text-anchor="middle"
+            stroke="none"
+            class="font-mono text-sm"
+          >
+            {`${score} %`}
+          </text>
+        </g>
+      ))
+    }
+  </svg>
+  <Image
+    src={icon}
+    alt=""
+    width={112}
+    height={112}
+    densities={[1, 2, 3]}
+    class="absolute top-1/2 left-1/2 w-[21%] -translate-1/2"
+  />
+</div>
+
+<style>
+  .orbit {
+    transform-origin: 260px 260px;
+    animation: orbit 60s linear infinite;
+  }
+
+  .probable {
+    animation-duration: 90s;
+    animation-direction: reverse;
+  }
+
+  .uncertain {
+    animation-duration: 120s;
+  }
+
+  @keyframes orbit {
+    to {
+      rotate: 1turn;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .orbit {
+      animation: none;
+    }
+  }
+</style>

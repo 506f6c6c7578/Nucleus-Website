@@ -1,0 +1,48 @@
+---
+import { Copyright } from "@lucide/astro";
+import { externalLink } from "@/config/links";
+import { site } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { footer } = ui[locale];
+const linkClass =
+  "inline-flex min-h-6 items-center rounded-sm transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring";
+const links = [
+  { label: footer.releases, href: site.releases, attributes: externalLink },
+  { label: footer.issues, href: site.issues, attributes: externalLink },
+  { label: footer.sourceCode, href: site.sourceCode, attributes: externalLink },
+  { label: footer.legal, href: localizePath("/legal/", locale), attributes: {} },
+];
+---
+
+<footer class="border-t">
+  <div
+    class="mx-auto flex max-w-6xl flex-col gap-4 px-6 py-8 text-sm text-muted-foreground sm:flex-row sm:items-center sm:justify-between"
+  >
+    <p class="flex items-center gap-1.5">
+      <Copyright class="size-4" />
+      {new Date().getFullYear()}
+      <a href={new URL(localizePath("/", locale), site.author.url).href} rel="author" class={linkClass}>
+        {site.author.name}
+      </a>
+    </p>
+    <ul class="flex flex-wrap gap-x-6 gap-y-2">
+      {
+        links.map(({ label, href, attributes }) => (
+          <li>
+            <a href={href} {...attributes} class={linkClass}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</footer>

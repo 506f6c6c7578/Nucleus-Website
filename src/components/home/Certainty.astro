@@ -1,0 +1,51 @@
+---
+import { Square, SquareCheckBig } from "@lucide/astro";
+import Orbits from "@/components/home/Orbits.astro";
+import Section from "@/components/ui/Section.astro";
+import { certaintyLevels } from "@/config/certainty";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, description, diagram, selected, unselected, levels } = ui[locale].certainty;
+const toneClasses = {
+  certain: "text-certain",
+  probable: "text-probable",
+  uncertain: "text-uncertain",
+};
+---
+
+<Section id="certainty" title={title} description={description}>
+  <div class="mt-14 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+    <ol class="divide-y border-y" data-reveal>
+      {
+        certaintyLevels.map(({ id, score, isSelected }) => (
+          <li class="flex gap-5 py-6">
+            <span class:list={["w-16 shrink-0 font-mono text-lg font-medium", toneClasses[id]]}>
+              {`${score}\u00a0%`}
+            </span>
+            <div>
+              <h3 class="text-xl font-semibold tracking-tight">{levels[id].title}</h3>
+              <p class="mt-2 text-pretty text-muted-foreground">{levels[id].description}</p>
+              <p class="mt-3 flex items-center gap-2 text-sm">
+                {isSelected ? (
+                  <SquareCheckBig class="size-4 text-primary-bright" />
+                ) : (
+                  <Square class="size-4 text-muted-foreground" />
+                )}
+                {isSelected ? selected : unselected}
+              </p>
+            </div>
+          </li>
+        ))
+      }
+    </ol>
+    <div data-reveal>
+      <Orbits label={diagram} />
+    </div>
+  </div>
+</Section>

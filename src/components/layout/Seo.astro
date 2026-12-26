@@ -1,0 +1,110 @@
+---
+import { site } from "@/config/site";
+import { defaultLocale, locales, type Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  isHome: boolean;
+  isIndexed: boolean;
+}
+
+const { locale, title, description, path, isHome, isIndexed } = Astro.props;
+const absoluteUrl = (pathname: string) => new URL(pathname, site.url).href;
+const localizedUrl = (target: Locale) => absoluteUrl(localizePath(path, target));
+
+const canonical = localizedUrl(locale);
+const homeUrl = absoluteUrl("/");
+const socialImage = absoluteUrl(`/og/home-${locale}.png`);
+const author = {
+  "@type": "Person",
+  "@id": `${site.author.url}#person`,
+  name: site.author.name,
+  url: site.author.url,
+};
+
+const structuredData = {
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${homeUrl}#website`,
+      name: site.name,
+      url: homeUrl,
+      inLanguage: [...locales],
+      author,
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": `${homeUrl}#app`,
+      name: site.name,
+      description: ui[locale].home.description,
+      url: localizedUrl(locale),
+      image: absoluteUrl("/apple-touch-icon.png"),
+      applicationCategory: "UtilitiesApplication",
+      operatingSystem: "macOS 14+",
+      processorRequirements: "Apple Silicon",
+      inLanguage: "fr",
+      downloadUrl: site.download,
+      releaseNotes: site.releases,
+      license: site.license,
+      sameAs: site.repository,
+      isAccessibleForFree: true,
+      offers: { "@type": "Offer", price: "0", priceCurrency: "EUR" },
+      author: { "@id": author["@id"] },
+    },
+    {
+      "@type": "FAQPage",
+      "@id": `${canonical}#faq`,
+      inLanguage: locale,
+      mainEntity: ui[locale].faq.items.map(({ question, answer }) => ({
+        "@type": "Question",
+        name: question,
+        acceptedAnswer: { "@type": "Answer", text: answer },
+      })),
+    },
+  ],
+};
+const serializedStructuredData = JSON.stringify(structuredData).replaceAll("<", "\\u003c");
+---
+
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={site.author.name} />
+{
+  isIndexed ? (
+    <>
+      <link rel="canonical" href={canonical} />
+      {locales.map((target) => (
+        <link rel="alternate" hreflang={target} href={localizedUrl(target)} />
+      ))}
+      <link rel="alternate" hreflang="x-default" href={localizedUrl(defaultLocale)} />
+    </>
+  ) : (
+    <meta name="robots" content="noindex" />
+  )
+}
+<link rel="sitemap" href="/sitemap-index.xml" />
+
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:url" content={canonical} />
+<meta property="og:image" content={socialImage} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={ui[locale].home.title} />
+<meta property="og:locale" content={ui[locale].ogLocale} />
+{
+  locales
+    .filter((target) => target !== locale)
+    .map((target) => <meta property="og:locale:alternate" content={ui[target].ogLocale} />)
+}
+<meta name="twitter:card" content="summary_large_image" />
+
+{isHome && <script is:inline type="application/ld+json" set:html={serializedStructuredData} />}

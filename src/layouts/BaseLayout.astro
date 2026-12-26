@@ -1,0 +1,58 @@
+---
+import { Font } from "astro:assets";
+import Footer from "@/components/layout/Footer.astro";
+import Header from "@/components/layout/Header.astro";
+import Seo from "@/components/layout/Seo.astro";
+import { buttonClass } from "@/components/ui/button";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+import "@/styles/global.css";
+
+interface Props {
+  locale: Locale;
+  title: string;
+  description: string;
+  path: string;
+  isIndexed?: boolean;
+}
+
+const { locale, title, description, path, isIndexed = true } = Astro.props;
+---
+
+<!doctype html>
+<html lang={locale}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#09090c" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <Font cssVariable="--font-geist" preload />
+    <Font cssVariable="--font-space-grotesk" preload />
+    <Font cssVariable="--font-jetbrains-mono" />
+    <Seo
+      locale={locale}
+      title={title}
+      description={description}
+      path={path}
+      isHome={isIndexed && path === "/"}
+      isIndexed={isIndexed}
+    />
+  </head>
+  <body class="flex min-h-svh flex-col">
+    <a
+      href="#content"
+      class:list={["fixed top-4 left-4 z-60 not-focus-visible:sr-only", buttonClass()]}
+    >
+      {ui[locale].a11y.skipToContent}
+    </a>
+    <Header locale={locale} path={path} />
+    <main id="content" tabindex="-1" class="flex-1 outline-none">
+      <slot />
+    </main>
+    <Footer locale={locale} />
+    <script>
+      import "@/scripts/smooth-scroll";
+    </script>
+  </body>
+</html>

@@ -1,0 +1,36 @@
+---
+import { sectionIcons, sectionIds } from "@/config/navigation";
+import type { Locale } from "@/i18n/config";
+import { localizePath } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+  class?: string;
+}
+
+const { locale, class: className } = Astro.props;
+const { navigation } = ui[locale];
+const homePath = localizePath("/", locale);
+const links = sectionIds.map((id) => ({
+  href: `${homePath}#${id}`,
+  icon: sectionIcons[id],
+  label: navigation[id],
+}));
+---
+
+<ul class={className}>
+  {
+    links.map(({ href, icon: Icon, label }) => (
+      <li>
+        <a
+          href={href}
+          class="flex h-11 items-center gap-2 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-ring lg:h-9"
+        >
+          <Icon class="size-4 text-primary-bright" />
+          {label}
+        </a>
+      </li>
+    ))
+  }
+</ul>

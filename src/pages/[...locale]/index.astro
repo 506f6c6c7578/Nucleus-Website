@@ -1,0 +1,38 @@
+---
+import Certainty from "@/components/home/Certainty.astro";
+import Closing from "@/components/home/Closing.astro";
+import Faq from "@/components/home/Faq.astro";
+import Features from "@/components/home/Features.astro";
+import Hero from "@/components/home/Hero.astro";
+import Installation from "@/components/home/Installation.astro";
+import Security from "@/components/home/Security.astro";
+import type { Locale } from "@/i18n/config";
+import { getLocalePaths } from "@/i18n/paths";
+import { ui } from "@/i18n/ui";
+import BaseLayout from "@/layouts/BaseLayout.astro";
+
+export function getStaticPaths() {
+  return getLocalePaths();
+}
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, description } = ui[locale].home;
+---
+
+<BaseLayout locale={locale} title={title} description={description} path="/">
+  <Hero locale={locale} />
+  <Certainty locale={locale} />
+  <Features locale={locale} />
+  <Security locale={locale} />
+  <Installation locale={locale} />
+  <Faq locale={locale} />
+  <Closing locale={locale} />
+</BaseLayout>
+
+<script>
+  import "@/scripts/home-animations";
+</script>

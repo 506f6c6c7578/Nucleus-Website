@@ -1,0 +1,53 @@
+---
+import FeatureItem from "@/components/home/FeatureItem.astro";
+import Screenshot from "@/components/ui/Screenshot.astro";
+import Section from "@/components/ui/Section.astro";
+import { applicationFeatures, featureGroups } from "@/config/features";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, description, groups } = ui[locale].features;
+---
+
+<Section id="features" title={title} description={description}>
+  <ul class="mt-14 grid gap-6 lg:grid-cols-3" data-reveal>
+    {
+      applicationFeatures.map((feature) => (
+        <li class="rounded-lg border bg-card p-6 transition-colors hover:border-primary">
+          <FeatureItem {...feature} locale={locale} headingLevel="h3" />
+        </li>
+      ))
+    }
+  </ul>
+  <div class="mt-20 flex flex-col gap-20 lg:mt-28 lg:gap-28">
+    {
+      featureGroups.map(({ id, screenshot, features }) => (
+        <div class="group grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:even:grid-cols-[7fr_5fr]">
+          <div class="lg:group-even:order-last" data-reveal>
+            <h3 class="text-2xl font-bold tracking-tight sm:text-3xl">{groups[id].title}</h3>
+            <p class="mt-3 text-lg text-pretty text-muted-foreground">{groups[id].description}</p>
+            <ul class="mt-8 flex flex-col gap-6">
+              {features.map((feature) => (
+                <li>
+                  <FeatureItem {...feature} locale={locale} headingLevel="h4" />
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div data-reveal>
+            <Screenshot
+              src={screenshot}
+              alt={groups[id].screenshot}
+              sizes="(min-width: 1152px) 610px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
+            />
+          </div>
+        </div>
+      ))
+    }
+  </div>
+</Section>

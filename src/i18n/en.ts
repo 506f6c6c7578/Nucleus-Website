@@ -1,0 +1,240 @@
+import type { fr } from "@/i18n/fr";
+
+export const en: typeof fr = {
+  languageName: "English version",
+  ogLocale: "en_US",
+  a11y: {
+    skipToContent: "Skip to content",
+    mainNavigation: "Main navigation",
+    menu: "Menu",
+    home: "Home",
+  },
+  home: {
+    title: "Nucleus | Cleanly uninstall apps on your Mac",
+    description:
+      "Free, open source macOS app: uninstall applications along with their leftover files, free up space, manage Homebrew and check your Mac's security.",
+  },
+  hero: {
+    titleLines: ["Your apps leave.", "So do their files."],
+    intro:
+      "Moving an application to the Trash leaves caches, settings and startup programs behind. Nucleus finds them, explains why each one is listed and lets you decide.",
+    download: "Download for Mac",
+    sourceCode: "Source code",
+    requirements: "Free and open source. macOS 14 or later, Apple Silicon. Interface in French.",
+    screenshot:
+      "The Nucleus uninstaller: the list of applications on the left, and leftover files ranked by confidence level on the right",
+  },
+  navigation: {
+    features: "Features",
+    security: "Safety",
+    installation: "Installation",
+    faq: "FAQ",
+  },
+  certainty: {
+    title: "Every file has to prove its link",
+    description:
+      "A folder name is not enough: two applications can share a developer or a simple word. Nucleus therefore ranks each file by the evidence it finds.",
+    diagram:
+      "An application at the center with its files in orbit: certain links are the closest, uncertain links are the farthest",
+    selected: "Selected by default",
+    unselected: "Never selected by default",
+    levels: {
+      certain: {
+        title: "Certain",
+        description:
+          "The application's exact identifier, an embedded component or a path declared by Homebrew.",
+      },
+      probable: {
+        title: "Probable",
+        description: "The application's exact name, or a component shared by its developer's apps.",
+      },
+      uncertain: {
+        title: "For you to check",
+        description: "A mere link to the same developer. The decision is yours.",
+      },
+    },
+  },
+  features: {
+    title: "All your Mac maintenance in one place",
+    description: "A single native application, with no subscription and no command line.",
+    groups: {
+      system: {
+        title: "System and startup",
+        description: "Take back control of what launches and what takes up space.",
+        screenshot: "Developer tool caches with their size, and the space used by Docker",
+      },
+      homebrew: {
+        title: "Homebrew",
+        description: "The macOS package manager, with a clear interface.",
+        screenshot: "The Homebrew packages that depend on openssl, shown as a tree",
+      },
+      audit: {
+        title: "Security and audit",
+        description: "Know who you trust. Permissions and signatures are read, never changed.",
+        screenshot: "The list of applications with their developer and signature status",
+      },
+    },
+    items: {
+      uninstaller: {
+        title: "Uninstaller",
+        description: "Removes an application and the files it left behind.",
+      },
+      orphans: {
+        title: "Orphaned files",
+        description: "Finds what applications you deleted long ago have left behind.",
+      },
+      associations: {
+        title: "File associations",
+        description:
+          'Chooses which application opens each file type and repairs the "Open With" menu.',
+      },
+      startup: {
+        title: "Startup items",
+        description: "Disable what launches in the background without telling you.",
+      },
+      extensions: {
+        title: "Extensions and plugins",
+        description: "See the modules added to Finder, Safari or the system.",
+      },
+      caches: {
+        title: "Caches and disk space",
+        description: "Clean Xcode, npm, pip, Cargo, Gradle or Docker without touching your projects.",
+      },
+      packages: {
+        title: "Packages and casks",
+        description: "Install, update and uninstall in a few clicks.",
+      },
+      dependencies: {
+        title: "Dependencies",
+        description: "Understand why a package is installed and what needs it.",
+      },
+      services: {
+        title: "Services and taps",
+        description: "Start and stop services, and manage third-party repositories.",
+      },
+      profiles: {
+        title: "Profiles",
+        description: "Export a Brewfile and get your software back on another Mac.",
+      },
+      privacy: {
+        title: "Privacy",
+        description: "Which applications can access the disk, the screen or the keyboard?",
+      },
+      signatures: {
+        title: "Signatures",
+        description: "Identify an application's developer and detect any modification.",
+      },
+      quarantine: {
+        title: "History and quarantine",
+        description: "Restore a deletion and find out where a download came from.",
+      },
+    },
+  },
+  security: {
+    title: "Better to miss a file than to delete one too many",
+    description:
+      "A tool that deletes files has to earn your trust. These are the rules Nucleus sets for itself.",
+    guarantees: {
+      confirmation: {
+        title: "You decide",
+        description:
+          "Nothing is deleted without your approval. A simulation mode shows the result without changing anything.",
+      },
+      trash: {
+        title: "Trash first",
+        description:
+          "Your files are moved there and can be restored from the history until it is emptied.",
+      },
+      verification: {
+        title: "Two checks",
+        description:
+          "Each path is checked during the scan, then again right before the action. If it has changed, the deletion is refused.",
+      },
+      sharedFiles: {
+        title: "Shared files protected",
+        description: "A file used by another application is locked or hidden.",
+      },
+      updates: {
+        title: "Signed updates",
+        description: "A modified version is rejected before it is even opened.",
+      },
+      privacy: {
+        title: "No data collected",
+        description:
+          "No account, no statistics. Nucleus only contacts GitHub, to look for its updates.",
+      },
+    },
+    exception:
+      "One exception: Homebrew and Docker permanently delete what you ask them to clean up.",
+  },
+  installation: {
+    title: "Installed in a minute",
+    description:
+      "Nucleus is not notarized by Apple, which requires a paid developer account. macOS will therefore ask you to confirm the first launch.",
+    steps: [
+      { title: "Download", description: "Get the .dmg file of the latest version on GitHub." },
+      { title: "Drag", description: "Open it, then drop Nucleus into the Applications folder." },
+      { title: "Open", description: "Launch Nucleus once. macOS blocks it, which is expected." },
+      {
+        title: "Allow",
+        description: 'In System Settings > Privacy & Security, click "Open Anyway".',
+      },
+    ],
+    download: "Download the latest version",
+    releases: "See what's new",
+  },
+  faq: {
+    title: "Frequently asked questions",
+    items: [
+      {
+        question: "Is Nucleus really free?",
+        answer:
+          "Yes, with no paid version and no ads. Its code is public under the MIT license: anyone can read, check and modify it.",
+      },
+      {
+        question: "Is the application available in English?",
+        answer: "Not yet. The interface is only available in French.",
+      },
+      {
+        question: "Can I recover a file deleted by mistake?",
+        answer:
+          "Yes, as long as the Trash has not been emptied. The history keeps a record of every deletion and puts the files back in place. However, what Homebrew and Docker clean up is permanently deleted.",
+      },
+      {
+        question: "Why does macOS block the first launch?",
+        answer:
+          "Because the application is not notarized by Apple, a service reserved for paid developer accounts. You allow Nucleus once, in System Settings. Updates are then verified with Nucleus's own signature.",
+      },
+      {
+        question: "Do I have to give it Full Disk Access?",
+        answer:
+          "No, every permission is optional. This one is used to clean application containers and to read the permissions you have granted. Without it, everything else works normally.",
+      },
+      {
+        question: "Do I need Homebrew or Docker?",
+        answer: "No. If they are missing, only their features are unavailable.",
+      },
+      {
+        question: "Does Nucleus run on an Intel Mac?",
+        answer: "No. It requires an Apple Silicon Mac (M1 or later) with macOS 14 or later.",
+      },
+    ],
+  },
+  closing: {
+    title: "Ready to clean up?",
+    description: "Start with a simulation: you will see everything without deleting anything.",
+  },
+  notFound: {
+    metaTitle: "Page not found | Nucleus",
+    title: "No leftover files here",
+    description: "This page does not exist or has moved.",
+    action: "Back to home",
+  },
+  updatedAt: "Updated:",
+  footer: {
+    releases: "Release notes",
+    issues: "Report a problem",
+    sourceCode: "Website code",
+    legal: "Legal notice",
+  },
+};

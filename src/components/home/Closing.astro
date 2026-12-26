@@ -1,0 +1,28 @@
+---
+import { Download } from "@lucide/astro";
+import { buttonClass } from "@/components/ui/button";
+import Starfield from "@/components/ui/Starfield.astro";
+import { externalLink } from "@/config/links";
+import { site } from "@/config/site";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { closing, hero } = ui[locale];
+---
+
+<div class="relative isolate border-t py-28 lg:py-36">
+  <Starfield class="mask-t-from-60%" />
+  <div class="mx-auto flex max-w-6xl flex-col items-center px-6 text-center" data-reveal>
+    <h2 class="text-4xl font-bold tracking-tight text-balance sm:text-6xl">{closing.title}</h2>
+    <p class="mt-6 max-w-xl text-lg text-balance text-muted-foreground">{closing.description}</p>
+    <a href={site.download} {...externalLink} class:list={["mt-8", buttonClass()]}>
+      <Download class="size-4" />
+      {hero.download}
+    </a>
+  </div>
+</div>

@@ -1,0 +1,32 @@
+---
+import { TriangleAlert } from "@lucide/astro";
+import Section from "@/components/ui/Section.astro";
+import { guarantees } from "@/config/security";
+import type { Locale } from "@/i18n/config";
+import { ui } from "@/i18n/ui";
+
+interface Props {
+  locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { title, description, guarantees: copy, exception } = ui[locale].security;
+---
+
+<Section id="security" title={title} description={description}>
+  <ul class="mt-14 grid gap-x-10 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-reveal>
+    {
+      guarantees.map(({ id, icon: Icon }) => (
+        <li>
+          <Icon class="size-6 text-primary-bright" />
+          <h3 class="mt-4 text-lg font-semibold">{copy[id].title}</h3>
+          <p class="mt-2 text-pretty text-muted-foreground">{copy[id].description}</p>
+        </li>
+      ))
+    }
+  </ul>
+  <p class="mt-14 flex gap-3 rounded-lg border bg-card p-5 text-pretty" data-reveal>
+    <TriangleAlert class="mt-0.5 size-5 shrink-0 text-probable" />
+    {exception}
+  </p>
+</Section>
