@@ -1,8 +1,6 @@
 ---
 import { Download } from "@lucide/astro";
 import GithubIcon from "@/assets/github.svg";
-import mobileUninstall from "@/assets/screenshots/mobile/uninstall.png";
-import uninstall from "@/assets/screenshots/uninstall.png";
 import { buttonClass } from "@/components/ui/button";
 import Screenshot from "@/components/ui/Screenshot.astro";
 import Starfield from "@/components/ui/Starfield.astro";
@@ -50,8 +48,8 @@ const { hero } = ui[locale];
     </p>
     <div data-rise class="mt-16 [--rise-opacity:1] [--rise-order:4]">
       <Screenshot
-        src={uninstall}
-        mobileSrc={mobileUninstall}
+        id="uninstall"
+        locale={locale}
         alt={hero.screenshot}
         sizes="(min-width: 1152px) 1104px, calc(100vw - 48px)"
         isPriority

@@ -1,0 +1,26 @@
+---
+import FeatureItem from "@/components/home/FeatureItem.astro";
+import type { FeatureId } from "@/config/features";
+import type { Locale } from "@/i18n/config";
+
+interface Props {
+  features: readonly { id: FeatureId; icon: typeof import("@lucide/astro").Power }[];
+  locale: Locale;
+  class?: string;
+}
+
+const { features, locale, class: className } = Astro.props;
+---
+
+<ul class:list={["grid gap-6 lg:grid-cols-3", className]}>
+  {
+    features.map((feature) => (
+      <li
+        class="rounded-lg border bg-card p-6 transition-colors hover:border-primary"
+        data-reveal
+      >
+        <FeatureItem {...feature} locale={locale} headingLevel="h3" />
+      </li>
+    ))
+  }
+</ul>

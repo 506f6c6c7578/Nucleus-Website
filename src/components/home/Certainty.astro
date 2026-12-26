@@ -4,6 +4,7 @@ import Orbits from "@/components/home/Orbits.astro";
 import Section from "@/components/ui/Section.astro";
 import { certaintyLevels } from "@/config/certainty";
 import type { Locale } from "@/i18n/config";
+import { formatPercent } from "@/i18n/numbers";
 import { ui } from "@/i18n/ui";
 
 interface Props {
@@ -26,7 +27,7 @@ const toneClasses = {
         certaintyLevels.map(({ id, score, isSelected }) => (
           <li class="flex gap-5 py-6" data-reveal>
             <span class:list={["w-16 shrink-0 font-mono text-lg font-medium", toneClasses[id]]}>
-              {`${score}\u00a0%`}
+              {formatPercent(score, locale)}
             </span>
             <div>
               <h3 class="text-xl font-semibold tracking-tight">{levels[id].title}</h3>
@@ -45,7 +46,7 @@ const toneClasses = {
       }
     </ol>
     <div data-reveal>
-      <Orbits label={diagram} />
+      <Orbits label={diagram} locale={locale} />
     </div>
   </div>
 </Section>

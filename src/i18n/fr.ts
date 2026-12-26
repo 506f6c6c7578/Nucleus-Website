@@ -30,7 +30,8 @@ export const fr = {
       "Mettre une application à la Corbeille laisse des caches, des réglages et des programmes de démarrage. Nucleus les retrouve, explique pourquoi chacun est concerné et vous laisse décider.",
     download: "Télécharger pour Mac",
     sourceCode: "Code source",
-    requirements: "Gratuit et open source. macOS 14 ou plus récent, Apple Silicon.",
+    requirements:
+      "Gratuit et open source. macOS 14 ou plus récent, Apple Silicon. En français et en anglais.",
     screenshot:
       "Le désinstalleur de Nucleus\u00a0: les fichiers résiduels d'une application, classés par niveau de certitude",
   },
@@ -66,13 +67,20 @@ export const fr = {
   },
   features: {
     title: "Tout l'entretien de votre Mac, au même endroit",
-    description: "Une seule application native, sans abonnement et sans ligne de commande.",
+    description:
+      "Une seule application native, sans abonnement. La ligne de commande reste une option.",
     groups: {
-      system: {
-        title: "Système et démarrage",
-        description: "Reprenez la main sur ce qui se lance et sur ce qui prend de la place.",
+      storage: {
+        title: "Espace disque",
+        description: "Voyez ce qui prend de la place, puis récupérez-la sans rien perdre d'utile.",
         screenshot:
           "Les dépendances de projets que Nucleus peut nettoyer, avec leur taille et la date de modification du projet",
+      },
+      system: {
+        title: "Système et réseau",
+        description: "Reprenez la main sur ce qui se lance, s'installe et se connecte.",
+        screenshot:
+          "Les programmes qui occupent un port, avec un bouton pour les arrêter et ceux de macOS protégés",
       },
       homebrew: {
         title: "Homebrew",
@@ -105,17 +113,37 @@ export const fr = {
           "Voyez qui a publié ce qui se lance en arrière-plan, désactivez-le et soyez prévenu des ajouts.",
       },
       extensions: {
-        title: "Extensions et plugins",
-        description: "Voyez les modules ajoutés au Finder, à Safari ou au système.",
+        title: "Extensions et polices",
+        description:
+          "Voyez les modules ajoutés au Finder, à Safari ou au système, et les polices en double.",
       },
       caches: {
-        title: "Caches et espace disque",
+        title: "Caches",
         description: "Nettoyez les caches de vos applications, de Xcode, npm, pip, Cargo, Gradle ou Docker.",
       },
       projects: {
         title: "Dépendances de projets",
         description:
           "Retrouvez les dossiers node_modules, .venv, target et .build que vos outils savent recréer.",
+      },
+      largeFiles: {
+        title: "Gros fichiers",
+        description:
+          "Repérez ce qui dépasse 100\u00a0Mo sur le Bureau, dans Téléchargements et dans Vidéos.",
+      },
+      snapshots: {
+        title: "Simulateurs et Time Machine",
+        description:
+          "Supprimez les anciens simulateurs Xcode et les instantanés Time Machine gardés sur votre Mac.",
+      },
+      network: {
+        title: "Ports et connexions",
+        description:
+          "Trouvez le programme qui occupe un port, arrêtez-le et voyez à quels serveurs vos applications sont connectées.",
+      },
+      spotlight: {
+        title: "Spotlight",
+        description: "Reconstruisez l'index d'un disque quand la recherche oublie des fichiers.",
       },
       packages: {
         title: "Paquets et casks",
@@ -144,6 +172,21 @@ export const fr = {
       quarantine: {
         title: "Historique et quarantaine",
         description: "Restaurez une suppression et retrouvez l'origine d'un téléchargement.",
+      },
+      monitoring: {
+        title: "Dans la barre des menus",
+        description:
+          "Propose un nettoyage quand vous supprimez une application, et rappelle les projets inactifs une fois par semaine au plus.",
+      },
+      terminal: {
+        title: "Dans le terminal",
+        description:
+          "La commande nucleus analyse et nettoie votre Mac, avec les mêmes protections que l'application.",
+      },
+      languages: {
+        title: "En français et en anglais",
+        description:
+          "L'application, la commande et les notes de version suivent la langue de votre Mac, ou celle que vous choisissez.",
       },
     } satisfies Record<FeatureId, TitledText>,
   },
@@ -178,11 +221,11 @@ export const fr = {
       privacy: {
         title: "Aucune donnée collectée",
         description:
-          "Pas de compte, pas de statistiques. Nucleus ne contacte que GitHub, pour chercher ses mises à jour.",
+          "Pas de compte, pas de statistiques. Nucleus contacte GitHub pour ses mises à jour, et votre serveur DNS si vous affichez les domaines des connexions.",
       },
     } satisfies Record<GuaranteeId, TitledText>,
     exception:
-      "Une exception\u00a0: Homebrew et Docker suppriment définitivement ce que vous leur demandez de nettoyer.",
+      "Quelques exceptions\u00a0: ce que nettoient Homebrew et Docker, les simulateurs et les instantanés Time Machine sont supprimés définitivement. Nucleus vous prévient avant.",
   },
   installation: {
     title: "Installé en une minute",
@@ -210,9 +253,14 @@ export const fr = {
           "Oui, sans version payante ni publicité. Son code est public, sous licence MIT\u00a0: chacun peut le lire, le vérifier et le modifier.",
       },
       {
+        question: "Dans quelles langues l'application est-elle disponible\u00a0?",
+        answer:
+          "En français et en anglais. Nucleus suit la langue de votre Mac, et vous pouvez en choisir une autre dans ses réglages. Si votre Mac utilise une autre langue, l'application s'affiche en anglais.",
+      },
+      {
         question: "Puis-je récupérer un fichier supprimé par erreur\u00a0?",
         answer:
-          "Oui, tant que la Corbeille n'est pas vidée. L'historique de Nucleus garde la trace de chaque suppression et remet les fichiers à leur place. Ce que Homebrew et Docker nettoient est en revanche supprimé définitivement.",
+          "Oui, tant que la Corbeille n'est pas vidée. L'historique de Nucleus garde la trace de chaque suppression et remet les fichiers à leur place. En revanche, ce que nettoient Homebrew et Docker, les simulateurs et les instantanés Time Machine sont supprimés définitivement.",
       },
       {
         question: "Nucleus peut-il supprimer mon code\u00a0?",
@@ -230,7 +278,7 @@ export const fr = {
           "Non, toutes les autorisations sont facultatives. Cet accès sert à nettoyer les conteneurs d'applications et à lire les autorisations que vous avez accordées. Sans lui, le reste fonctionne normalement.",
       },
       {
-        question: "Faut-il avoir Homebrew ou Docker\u00a0?",
+        question: "Faut-il avoir Homebrew, Docker ou Xcode\u00a0?",
         answer: "Non. S'ils sont absents, seules leurs fonctions sont indisponibles.",
       },
       {

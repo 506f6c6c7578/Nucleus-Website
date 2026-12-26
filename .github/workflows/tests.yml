@@ -10,17 +10,17 @@ permissions:
 
 jobs:
   website:
-    name: Construction et vérification du site
+    name: Build and check the website
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - name: Construire et démarrer le conteneur
+      - name: Build and start the container
         run: docker compose up --build --detach --wait
-      - name: Vérifier les pages et les en-têtes
+      - name: Check pages and headers
         run: docker compose exec -T nucleus-website sh -s < nginx/check.sh
-      - name: Afficher les journaux
+      - name: Show logs
         if: failure()
         run: docker compose logs

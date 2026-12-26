@@ -1,26 +1,27 @@
-import type { ImageMetadata } from "astro";
 import {
   BadgeCheck,
   Boxes,
+  Camera,
   FileCog,
+  Files,
   FileText,
   FolderCode,
   FolderSearch,
   Hand,
   HardDrive,
+  Languages,
   LayoutGrid,
+  Network,
   Package,
+  PanelTop,
   Power,
   Puzzle,
   RotateCcwClock,
+  Search,
+  SquareTerminal,
   Workflow,
 } from "@lucide/astro";
-import dependencies from "@/assets/screenshots/dependencies.png";
-import mobileDependencies from "@/assets/screenshots/mobile/dependencies.png";
-import mobileSignatures from "@/assets/screenshots/mobile/signatures.png";
-import mobileStorage from "@/assets/screenshots/mobile/storage.png";
-import signatures from "@/assets/screenshots/signatures.png";
-import storage from "@/assets/screenshots/storage.png";
+import type { ScreenshotId } from "@/config/screenshots";
 
 export const applicationFeatures = [
   { id: "uninstaller", icon: LayoutGrid },
@@ -30,20 +31,28 @@ export const applicationFeatures = [
 
 export const featureGroups = [
   {
-    id: "system",
-    screenshot: storage,
-    mobileScreenshot: mobileStorage,
+    id: "storage",
+    screenshot: "storage",
     features: [
-      { id: "startup", icon: Power },
-      { id: "extensions", icon: Puzzle },
       { id: "caches", icon: HardDrive },
       { id: "projects", icon: FolderCode },
+      { id: "largeFiles", icon: Files },
+      { id: "snapshots", icon: Camera },
+    ],
+  },
+  {
+    id: "system",
+    screenshot: "network",
+    features: [
+      { id: "network", icon: Network },
+      { id: "startup", icon: Power },
+      { id: "extensions", icon: Puzzle },
+      { id: "spotlight", icon: Search },
     ],
   },
   {
     id: "homebrew",
-    screenshot: dependencies,
-    mobileScreenshot: mobileDependencies,
+    screenshot: "dependencies",
     features: [
       { id: "packages", icon: Package },
       { id: "dependencies", icon: Workflow },
@@ -53,8 +62,7 @@ export const featureGroups = [
   },
   {
     id: "audit",
-    screenshot: signatures,
-    mobileScreenshot: mobileSignatures,
+    screenshot: "signatures",
     features: [
       { id: "privacy", icon: Hand },
       { id: "signatures", icon: BadgeCheck },
@@ -63,13 +71,19 @@ export const featureGroups = [
   },
 ] as const satisfies {
   id: string;
-  screenshot: ImageMetadata;
-  mobileScreenshot: ImageMetadata;
+  screenshot: ScreenshotId;
   features: { id: string; icon: typeof Power }[];
 }[];
+
+export const everydayFeatures = [
+  { id: "monitoring", icon: PanelTop },
+  { id: "terminal", icon: SquareTerminal },
+  { id: "languages", icon: Languages },
+] as const;
 
 export type FeatureGroupId = (typeof featureGroups)[number]["id"];
 
 export type FeatureId =
   | (typeof applicationFeatures)[number]["id"]
-  | (typeof featureGroups)[number]["features"][number]["id"];
+  | (typeof featureGroups)[number]["features"][number]["id"]
+  | (typeof everydayFeatures)[number]["id"];

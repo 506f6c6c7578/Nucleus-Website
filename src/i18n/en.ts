@@ -22,7 +22,7 @@ export const en: typeof fr = {
       "Moving an application to the Trash leaves caches, settings and startup programs behind. Nucleus finds them, explains why each one is listed and lets you decide.",
     download: "Download for Mac",
     sourceCode: "Source code",
-    requirements: "Free and open source. macOS 14 or later, Apple Silicon. Interface in French.",
+    requirements: "Free and open source. macOS 14 or later, Apple Silicon. In English and French.",
     screenshot:
       "The Nucleus uninstaller: an application's leftover files, ranked by confidence level",
   },
@@ -58,13 +58,20 @@ export const en: typeof fr = {
   },
   features: {
     title: "All your Mac maintenance in one place",
-    description: "A single native application, with no subscription and no command line.",
+    description:
+      "A single native application, with no subscription. The command line remains an option.",
     groups: {
-      system: {
-        title: "System and startup",
-        description: "Take back control of what launches and what takes up space.",
+      storage: {
+        title: "Disk space",
+        description: "See what takes up space, then get it back without losing anything useful.",
         screenshot:
           "The project dependencies Nucleus can clean, with their size and the date the project was last modified",
+      },
+      system: {
+        title: "System and network",
+        description: "Take back control of what launches, installs itself and connects.",
+        screenshot:
+          "The programs using a port, with a button to stop them and those of macOS protected",
       },
       homebrew: {
         title: "Homebrew",
@@ -97,17 +104,36 @@ export const en: typeof fr = {
           "See who published what launches in the background, disable it and get notified of new items.",
       },
       extensions: {
-        title: "Extensions and plugins",
-        description: "See the modules added to Finder, Safari or the system.",
+        title: "Extensions and fonts",
+        description:
+          "See the modules added to Finder, Safari or the system, and the duplicate fonts.",
       },
       caches: {
-        title: "Caches and disk space",
+        title: "Caches",
         description: "Clean the caches of your applications, Xcode, npm, pip, Cargo, Gradle or Docker.",
       },
       projects: {
         title: "Project dependencies",
         description:
           "Find the node_modules, .venv, target and .build folders that your tools can recreate.",
+      },
+      largeFiles: {
+        title: "Large files",
+        description: "Spot anything over 100 MB on the Desktop, in Downloads and in Movies.",
+      },
+      snapshots: {
+        title: "Simulators and Time Machine",
+        description:
+          "Delete old Xcode simulators and the Time Machine snapshots kept on your Mac.",
+      },
+      network: {
+        title: "Ports and connections",
+        description:
+          "Find the program using a port, stop it and see which servers your applications are connected to.",
+      },
+      spotlight: {
+        title: "Spotlight",
+        description: "Rebuild the index of a disk when search misses files.",
       },
       packages: {
         title: "Packages and casks",
@@ -136,6 +162,21 @@ export const en: typeof fr = {
       quarantine: {
         title: "History and quarantine",
         description: "Restore a deletion and find out where a download came from.",
+      },
+      monitoring: {
+        title: "In the menu bar",
+        description:
+          "Offers a cleanup when you delete an application, and reminds you of inactive projects once a week at most.",
+      },
+      terminal: {
+        title: "In the terminal",
+        description:
+          "The nucleus command scans and cleans your Mac, with the same protections as the application.",
+      },
+      languages: {
+        title: "In English and French",
+        description:
+          "The application, the command and the release notes follow the language of your Mac, or the one you choose.",
       },
     },
   },
@@ -170,11 +211,11 @@ export const en: typeof fr = {
       privacy: {
         title: "No data collected",
         description:
-          "No account, no statistics. Nucleus only contacts GitHub, to look for its updates.",
+          "No account, no statistics. Nucleus contacts GitHub for its updates, and your DNS server if you show the domains of connections.",
       },
     },
     exception:
-      "One exception: Homebrew and Docker permanently delete what you ask them to clean up.",
+      "A few exceptions: what Homebrew and Docker clean up, simulators and Time Machine snapshots are permanently deleted. Nucleus warns you first.",
   },
   installation: {
     title: "Installed in a minute",
@@ -201,13 +242,14 @@ export const en: typeof fr = {
           "Yes, with no paid version and no ads. Its code is public under the MIT license: anyone can read, check and modify it.",
       },
       {
-        question: "Is the application available in English?",
-        answer: "Not yet. The interface is only available in French.",
+        question: "Which languages is the application available in?",
+        answer:
+          "English and French. Nucleus follows the language of your Mac, and you can choose another one in its settings. If your Mac uses another language, the application is displayed in English.",
       },
       {
         question: "Can I recover a file deleted by mistake?",
         answer:
-          "Yes, as long as the Trash has not been emptied. The history keeps a record of every deletion and puts the files back in place. However, what Homebrew and Docker clean up is permanently deleted.",
+          "Yes, as long as the Trash has not been emptied. The history keeps a record of every deletion and puts the files back in place. However, what Homebrew and Docker clean up, simulators and Time Machine snapshots are permanently deleted.",
       },
       {
         question: "Can Nucleus delete my code?",
@@ -225,7 +267,7 @@ export const en: typeof fr = {
           "No, every permission is optional. This one is used to clean application containers and to read the permissions you have granted. Without it, everything else works normally.",
       },
       {
-        question: "Do I need Homebrew or Docker?",
+        question: "Do I need Homebrew, Docker or Xcode?",
         answer: "No. If they are missing, only their features are unavailable.",
       },
       {

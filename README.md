@@ -1,87 +1,87 @@
 <div align="center">
 
-<img src="src/assets/icon.png" width="112" alt="Icône de Nucleus">
+<img src="src/assets/icon.png" width="112" alt="Nucleus icon">
 
 # nucleus.paulviandier.com
 
-**Le site de [Nucleus](https://github.com/506f6c6c7578/Nucleus), l'application macOS qui désinstalle proprement vos applications.**
+**The website of [Nucleus](https://github.com/506f6c6c7578/Nucleus), the macOS application that cleanly uninstalls your applications.**
 
-[Voir le site](https://nucleus.paulviandier.com) · [Télécharger Nucleus](https://github.com/506f6c6c7578/Nucleus/releases/latest) · [Code de l'application](https://github.com/506f6c6c7578/Nucleus)
+[Visit the website](https://nucleus.paulviandier.com/en/) · [Download Nucleus](https://github.com/506f6c6c7578/Nucleus/releases/latest) · [Application code](https://github.com/506f6c6c7578/Nucleus)
 
-<img src="public/og/home-fr.png" width="720" alt="Vos apps s'en vont. Leurs fichiers aussi.">
+<img src="public/og/home-en.png" width="720" alt="Your apps leave. So do their files.">
 
 </div>
 
-Le site est bilingue (français et anglais) et entièrement statique : aucune base de données, aucun formulaire, aucun traceur. Il reprend l'identité visuelle de [paulviandier.com](https://paulviandier.com).
+The website is bilingual (French and English) and fully static: no database, no forms, no trackers. It shares the visual identity of [paulviandier.com](https://paulviandier.com).
 
 ## Technologies
 
-- [Astro](https://astro.build) et TypeScript
-- [Tailwind CSS](https://tailwindcss.com) et [Lucide](https://lucide.dev)
-- Animations et défilement en CSS natif, sans bibliothèque
-- [nginx](https://nginx.org), sans privilèges, pour servir les pages
+- [Astro](https://astro.build) and TypeScript
+- [Tailwind CSS](https://tailwindcss.com) and [Lucide](https://lucide.dev)
+- Native CSS animations and scrolling, without a library
+- [nginx](https://nginx.org), running unprivileged, to serve the pages
 
-## Démarrer en local
+## Run locally
 
-Prérequis : Node.js 22.23.4 ou plus récent, et pnpm.
+Requirements: Node.js 22.23.4 or later, and pnpm.
 
 ```bash
 pnpm install
 pnpm dev
 ```
 
-Le site est disponible sur `http://localhost:4321`.
+The website is available at `http://localhost:4321`.
 
-| Commande       | Effet                                     |
+| Command        | Effect                                    |
 | -------------- | ----------------------------------------- |
-| `pnpm dev`     | Lance le serveur de développement         |
-| `pnpm check`   | Vérifie les types                         |
-| `pnpm build`   | Vérifie les types, puis construit le site |
-| `pnpm preview` | Affiche le site construit                 |
+| `pnpm dev`     | Starts the development server             |
+| `pnpm check`   | Checks the types                          |
+| `pnpm build`   | Checks the types, then builds the website |
+| `pnpm preview` | Serves the built website                  |
 
-## Modifier le contenu
+## Edit the content
 
-| Contenu                        | Emplacement                                              |
-| ------------------------------ | -------------------------------------------------------- |
-| Textes et questions fréquentes | [fr.ts](src/i18n/fr.ts) et [en.ts](src/i18n/en.ts)       |
-| Fonctionnalités et icônes      | [features.ts](src/config/features.ts)                    |
-| Liens et adresse du site       | [site.ts](src/config/site.ts)                            |
-| Mentions légales               | [src/content/pages/](src/content/pages/)                 |
-| Couleurs et polices            | [global.css](src/styles/global.css)                      |
-| Captures d'écran               | [src/assets/screenshots/](src/assets/screenshots/)       |
-| Images de partage              | [public/og/](public/og/), au format 1200 x 630           |
+| Content                    | Location                                                                    |
+| -------------------------- | --------------------------------------------------------------------------- |
+| Text and FAQ               | [fr.ts](src/i18n/fr.ts) and [en.ts](src/i18n/en.ts)                         |
+| Features and icons         | [features.ts](src/config/features.ts)                                       |
+| Links and website address  | [site.ts](src/config/site.ts)                                               |
+| Legal notice               | [src/content/pages/](src/content/pages/)                                    |
+| Colors and fonts           | [global.css](src/styles/global.css)                                         |
+| Screenshots                | [src/assets/screenshots/](src/assets/screenshots/), one folder per language |
+| Share images               | [public/og/](public/og/), 1200 x 630                                        |
 
-Un texte absent d'une des deux langues interrompt la construction.
+The build fails if a text is missing in either language.
 
-Les captures montrent des applications fictives. Gardez cette règle : une capture réelle révélerait les logiciels installés sur votre Mac. Astro crée les versions AVIF et WebP à partir des fichiers PNG.
+Screenshots show fictional applications. Keep it that way: a real one would reveal the software installed on your Mac. Astro creates the AVIF and WebP versions from the PNG files.
 
-Chaque capture a une version recadrée pour les téléphones, du même nom, dans [mobile/](src/assets/screenshots/mobile/). Mettez les deux à jour ensemble.
+Each language has its own screenshots, taken in the matching version of Nucleus. Each one has a version cropped for phones, with the same name, in the `mobile/` folder of its language. Update them together: the build fails if an image is missing.
 
-Le bouton de téléchargement mène toujours à la dernière version publiée sur GitHub. Une nouvelle version de Nucleus ne demande donc aucune modification du site.
+The download button always leads to the latest version published on GitHub, so a new version of Nucleus requires no change to the website.
 
-## Déployer avec Dokploy
+## Deploy with Dokploy
 
-Le dépôt fournit un [Dockerfile](Dockerfile) et un [compose.yaml](compose.yaml). Aucune variable d'environnement n'est nécessaire.
+The repository provides a [Dockerfile](Dockerfile) and a [compose.yaml](compose.yaml). No environment variable is needed.
 
-1. Chez Cloudflare, ajoutez pour `nucleus` un enregistrement DNS identique à celui du domaine principal, avec le proxy activé.
-2. Dans un projet Dokploy, créez un service **Compose** relié à ce dépôt, sur la branche `main`.
-3. Indiquez `./compose.yaml` comme chemin du fichier Compose.
-4. Dans **Domains**, ajoutez `nucleus.paulviandier.com` avec le service `nucleus-website`, le port `8080` et HTTPS activé.
-5. Lancez le déploiement.
+1. In Cloudflare, add a DNS record for `nucleus` identical to the one of the main domain, with the proxy enabled.
+2. In a Dokploy project, create a **Compose** service linked to this repository, on the `main` branch.
+3. Set `./compose.yaml` as the Compose file path.
+4. In **Domains**, add `nucleus.paulviandier.com` with the `nucleus-website` service, port `8080` and HTTPS enabled.
+5. Start the deployment.
 
-Dans Cloudflare, gardez le mode de chiffrement **Full (strict)**. Laissez Rocket Loader et l'injection automatique de Web Analytics désactivés : la politique de sécurité du site bloque leurs scripts.
+In Cloudflare, keep the **Full (strict)** encryption mode. Leave Rocket Loader and the automatic injection of Web Analytics disabled: the security policy of the website blocks their scripts.
 
-## Sécurité
+## Security
 
-- Le conteneur tourne sans privilèges, avec un système de fichiers en lecture seule.
-- La politique de sécurité du contenu (CSP) n'autorise que les fichiers du site. Astro calcule l'empreinte de chaque script et de chaque style à la construction.
-- [nginx](nginx/default.conf) ajoute les autres en-têtes : HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` et protection contre l'intégration dans une autre page.
-- Le serveur ne tient aucun journal des visites.
+- The container runs unprivileged, with a read-only file system.
+- The Content Security Policy (CSP) only allows files from the website. Astro computes the hash of each script and style during the build.
+- [nginx](nginx/default.conf) adds the other headers: HSTS, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy` and protection against embedding in another page.
+- The server keeps no visit logs.
 
-À chaque envoi sur `main` et sur chaque pull request, GitHub construit le conteneur, puis [vérifie](nginx/check.sh) ses pages et ses en-têtes.
+On every push to `main` and every pull request, GitHub builds the container, then [checks](nginx/check.sh) its pages and headers.
 
-Pour signaler une faille, écrivez à [contact@paulviandier.com](mailto:contact@paulviandier.com) plutôt que d'ouvrir une issue publique.
+To report a vulnerability, write to [contact@paulviandier.com](mailto:contact@paulviandier.com) instead of opening a public issue.
 
-## Licence
+## License
 
-Le code de ce site est public, mais [tous les droits sont réservés](LICENSE). L'application Nucleus est distribuée séparément, sous [licence MIT](https://github.com/506f6c6c7578/Nucleus/blob/main/LICENSE).
+The code of this website is public, but [all rights are reserved](LICENSE). The Nucleus application is distributed separately, under the [MIT License](https://github.com/506f6c6c7578/Nucleus/blob/main/LICENSE).

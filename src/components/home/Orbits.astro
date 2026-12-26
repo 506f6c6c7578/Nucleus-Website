@@ -2,12 +2,15 @@
 import { Image } from "astro:assets";
 import icon from "@/assets/icon.png";
 import { certaintyLevels } from "@/config/certainty";
+import type { Locale } from "@/i18n/config";
+import { formatPercent } from "@/i18n/numbers";
 
 interface Props {
   label: string;
+  locale: Locale;
 }
 
-const { label } = Astro.props;
+const { label, locale } = Astro.props;
 const center = 260;
 const viewBox = `0 0 ${center * 2} ${center * 2}`;
 const firstRadius = 105;
@@ -87,7 +90,7 @@ const orbits = certaintyLevels.map(({ id, score, files, isSelected }, index) => 
             stroke="none"
             class="font-mono text-sm"
           >
-            {`${score} %`}
+            {formatPercent(score, locale)}
           </text>
         </g>
       ))
