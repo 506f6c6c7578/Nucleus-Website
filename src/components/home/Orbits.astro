@@ -9,6 +9,7 @@ interface Props {
 
 const { label } = Astro.props;
 const center = 260;
+const viewBox = `0 0 ${center * 2} ${center * 2}`;
 const firstRadius = 105;
 const radiusStep = 70;
 
@@ -36,17 +37,40 @@ const orbits = certaintyLevels.map(({ id, score, files, isSelected }, index) => 
 });
 ---
 
-<div role="img" aria-label={label} class="relative mx-auto w-full max-w-lg">
-  <svg viewBox={`0 0 ${center * 2} ${center * 2}`} class="h-auto w-full" aria-hidden="true">
+<div role="img" aria-label={label} class="relative mx-auto w-full max-w-lg overflow-clip">
+  <svg viewBox={viewBox} class="h-auto w-full" aria-hidden="true">
     {
-      orbits.map(({ id, score, radius, isSelected, files }) => (
+      orbits.map(({ id, radius }) => (
         <g class={toneClasses[id]}>
           <circle cx={center} cy={center} r={radius} fill="none" stroke-opacity="0.35" />
-          <g class:list={["orbit", id]}>
-            {files.map(({ x, y }) => (
-              <circle cx={x} cy={y} r="9" stroke-width="2" class={isSelected ? undefined : "fill-background"} />
-            ))}
-          </g>
+        </g>
+      ))
+    }
+  </svg>
+  {
+    orbits.map(({ id, isSelected, files }) => (
+      <svg
+        data-ambient
+        viewBox={viewBox}
+        class:list={["orbit absolute inset-0 size-full", id, toneClasses[id]]}
+        aria-hidden="true"
+      >
+        {files.map(({ x, y }) => (
+          <circle
+            cx={x}
+            cy={y}
+            r="9"
+            stroke-width="2"
+            class={isSelected ? undefined : "fill-background"}
+          />
+        ))}
+      </svg>
+    ))
+  }
+  <svg viewBox={viewBox} class="absolute inset-0 size-full" aria-hidden="true">
+    {
+      orbits.map(({ id, score, radius }) => (
+        <g class={toneClasses[id]}>
           <rect
             x={center - 30}
             y={center - radius - 13}
@@ -81,7 +105,6 @@ const orbits = certaintyLevels.map(({ id, score, files, isSelected }, index) => 
 
 <style>
   .orbit {
-    transform-origin: 260px 260px;
     animation: orbit 60s linear infinite;
   }
 
@@ -96,7 +119,7 @@ const orbits = certaintyLevels.map(({ id, score, files, isSelected }, index) => 
 
   @keyframes orbit {
     to {
-      rotate: 1turn;
+      transform: rotate(1turn);
     }
   }
 

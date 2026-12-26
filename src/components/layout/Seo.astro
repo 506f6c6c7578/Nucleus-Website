@@ -78,6 +78,7 @@ const serializedStructuredData = JSON.stringify(structuredData).replaceAll("<", 
 {
   isIndexed ? (
     <>
+      <meta name="robots" content="max-image-preview:large" />
       <link rel="canonical" href={canonical} />
       {locales.map((target) => (
         <link rel="alternate" hreflang={target} href={localizedUrl(target)} />

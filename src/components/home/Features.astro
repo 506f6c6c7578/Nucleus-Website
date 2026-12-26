@@ -15,10 +15,13 @@ const { title, description, groups } = ui[locale].features;
 ---
 
 <Section id="features" title={title} description={description}>
-  <ul class="mt-14 grid gap-6 lg:grid-cols-3" data-reveal>
+  <ul class="mt-14 grid gap-6 lg:grid-cols-3">
     {
       applicationFeatures.map((feature) => (
-        <li class="rounded-lg border bg-card p-6 transition-colors hover:border-primary">
+        <li
+          class="rounded-lg border bg-card p-6 transition-colors hover:border-primary"
+          data-reveal
+        >
           <FeatureItem {...feature} locale={locale} headingLevel="h3" />
         </li>
       ))

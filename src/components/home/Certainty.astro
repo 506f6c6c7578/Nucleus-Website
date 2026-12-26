@@ -21,10 +21,10 @@ const toneClasses = {
 
 <Section id="certainty" title={title} description={description}>
   <div class="mt-14 grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-    <ol class="divide-y border-y" data-reveal>
+    <ol class="divide-y border-y">
       {
         certaintyLevels.map(({ id, score, isSelected }) => (
-          <li class="flex gap-5 py-6">
+          <li class="flex gap-5 py-6" data-reveal>
             <span class:list={["w-16 shrink-0 font-mono text-lg font-medium", toneClasses[id]]}>
               {`${score}\u00a0%`}
             </span>

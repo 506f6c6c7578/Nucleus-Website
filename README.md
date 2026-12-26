@@ -18,7 +18,7 @@ Le site est bilingue (français et anglais) et entièrement statique : aucune ba
 
 - [Astro](https://astro.build) et TypeScript
 - [Tailwind CSS](https://tailwindcss.com) et [Lucide](https://lucide.dev)
-- [Lenis](https://lenis.dev) pour le défilement et [GSAP](https://gsap.com) pour les animations
+- Animations et défilement en CSS natif, sans bibliothèque
 - [nginx](https://nginx.org), sans privilèges, pour servir les pages
 
 ## Démarrer en local

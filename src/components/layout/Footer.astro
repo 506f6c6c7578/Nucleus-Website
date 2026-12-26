@@ -1,5 +1,6 @@
 ---
 import { Copyright } from "@lucide/astro";
+import MotionToggle from "@/components/layout/MotionToggle.astro";
 import { externalLink } from "@/config/links";
 import { site } from "@/config/site";
 import type { Locale } from "@/i18n/config";
@@ -43,6 +44,9 @@ const links = [
           </li>
         ))
       }
+      <li class="has-[[hidden]]:hidden motion-reduce:hidden">
+        <MotionToggle locale={locale} class={linkClass} />
+      </li>
     </ul>
   </div>
 </footer>

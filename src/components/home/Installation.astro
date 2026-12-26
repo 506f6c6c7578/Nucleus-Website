@@ -16,10 +16,13 @@ const { title, description, steps, download, releases } = ui[locale].installatio
 ---
 
 <Section id="installation" title={title} description={description}>
-  <ol class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4" data-reveal>
+  <ol class="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
     {
       steps.map((step, index) => (
-        <li class="rounded-lg border bg-card p-6 transition-colors hover:border-primary">
+        <li
+          class="rounded-lg border bg-card p-6 transition-colors hover:border-primary"
+          data-reveal
+        >
           <span class="font-mono text-primary-bright" aria-hidden="true">
             {index + 1}
           </span>
