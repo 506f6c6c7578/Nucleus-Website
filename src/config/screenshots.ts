@@ -6,7 +6,13 @@ const images = import.meta.glob<ImageMetadata>("/src/assets/screenshots/**/*.png
   import: "default",
 });
 
-export type ScreenshotId = "uninstall" | "storage" | "network" | "dependencies" | "signatures";
+export type ScreenshotId =
+  | "uninstall"
+  | "map"
+  | "network"
+  | "dependencies"
+  | "environment"
+  | "signatures";
 
 function findImage(path: string): ImageMetadata {
   const image = images[`/src/assets/screenshots/${path}.png`];

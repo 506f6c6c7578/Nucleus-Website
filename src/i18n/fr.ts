@@ -71,14 +71,14 @@ export const fr = {
       "Une seule application native, sans abonnement. La ligne de commande reste une option.",
     groups: {
       storage: {
-        title: "Espace disque",
+        title: "Stockage",
         description: "Voyez ce qui prend de la place, puis récupérez-la sans rien perdre d'utile.",
         screenshot:
-          "Les dépendances de projets que Nucleus peut nettoyer, avec leur taille et la date de modification du projet",
+          "La carte du disque\u00a0: chaque dossier est un rectangle, d'autant plus grand qu'il prend de la place",
       },
       system: {
         title: "Système et réseau",
-        description: "Reprenez la main sur ce qui se lance, s'installe et se connecte.",
+        description: "Reprenez la main sur ce qui se lance, consomme et se connecte.",
         screenshot:
           "Les programmes qui occupent un port, avec un bouton pour les arrêter et ceux de macOS protégés",
       },
@@ -87,9 +87,16 @@ export const fr = {
         description: "Le gestionnaire de paquets de macOS, avec une interface claire.",
         screenshot: "Les paquets Homebrew qui dépendent d'openssl, présentés sous forme d'arbre",
       },
+      development: {
+        title: "Développement",
+        description: "Votre environnement de travail, enfin lisible.",
+        screenshot:
+          "Les dossiers du PATH et le fichier qui ajoute chacun, dont un dossier introuvable et un doublon",
+      },
       audit: {
         title: "Sécurité et audit",
-        description: "Sachez à qui vous faites confiance. Autorisations et signatures sont lues, jamais modifiées.",
+        description:
+          "Sachez à qui vous faites confiance. Autorisations et signatures sont lues, jamais modifiées.",
         screenshot: "La liste des applications avec leur éditeur et l'état de leur signature",
       },
     } satisfies Record<FeatureGroupId, TitledText & { screenshot: string }>,
@@ -110,21 +117,42 @@ export const fr = {
       startup: {
         title: "Éléments de démarrage",
         description:
-          "Voyez qui a publié ce qui se lance en arrière-plan, désactivez-le et soyez prévenu des ajouts.",
+          "Voyez qui a publié ce qui se lance en arrière-plan et à quel moment, désactivez-le et soyez prévenu des ajouts.",
+      },
+      processes: {
+        title: "Processus actifs",
+        description:
+          "Trouvez ce qui sollicite le processeur, la mémoire ou le disque, et arrêtez un programme bloqué.",
+      },
+      battery: {
+        title: "Batterie et veille",
+        description:
+          "Suivez l'usure de la batterie et voyez quelles applications empêchent votre Mac de se mettre en veille.",
       },
       extensions: {
         title: "Extensions et polices",
         description:
           "Voyez les modules ajoutés au Finder, à Safari ou au système, et les polices en double.",
       },
+      diskMap: {
+        title: "Carte du disque",
+        description:
+          "Repérez d'un coup d'œil ce qui remplit un dossier ou tout le disque, puis entrez dans chaque dossier.",
+      },
       caches: {
         title: "Caches",
-        description: "Nettoyez les caches de vos applications, de Xcode, npm, pip, Cargo, Gradle ou Docker.",
+        description:
+          "Nettoyez les caches de vos applications, de Xcode, npm, pip, Cargo, Gradle, Docker ou Podman.",
       },
       projects: {
         title: "Dépendances de projets",
         description:
           "Retrouvez les dossiers node_modules, .venv, target et .build que vos outils savent recréer.",
+      },
+      duplicates: {
+        title: "Doublons",
+        description:
+          "Retrouvez les fichiers identiques, même renommés. Un exemplaire est toujours conservé.",
       },
       largeFiles: {
         title: "Gros fichiers",
@@ -132,14 +160,14 @@ export const fr = {
           "Repérez ce qui dépasse 100\u00a0Mo sur le Bureau, dans Téléchargements et dans Vidéos.",
       },
       snapshots: {
-        title: "Simulateurs et Time Machine",
+        title: "Anciennes versions",
         description:
-          "Supprimez les anciens simulateurs Xcode et les instantanés Time Machine gardés sur votre Mac.",
+          "Supprimez les simulateurs Xcode, les versions de Node et Python qui ne servent plus et les instantanés Time Machine.",
       },
       network: {
         title: "Ports et connexions",
         description:
-          "Trouvez le programme qui occupe un port, arrêtez-le et voyez à quels serveurs vos applications sont connectées.",
+          "Trouvez et arrêtez le programme qui occupe un port, et voyez à quels serveurs vos applications sont connectées.",
       },
       spotlight: {
         title: "Spotlight",
@@ -161,6 +189,21 @@ export const fr = {
         title: "Profils",
         description: "Exportez un Brewfile et retrouvez vos logiciels sur un autre Mac.",
       },
+      environment: {
+        title: "Environnement",
+        description:
+          "Vérifiez le PATH de votre terminal et trouvez le fichier qui définit chaque variable.",
+      },
+      hosts: {
+        title: "Fichier hosts",
+        description:
+          "Activez ou désactivez des noms en un clic, un par un ou par profil, sans éditer le fichier.",
+      },
+      keys: {
+        title: "Clés et certificats",
+        description:
+          "Repérez les clés SSH trop faibles ou mal protégées et les certificats qui expirent bientôt.",
+      },
       privacy: {
         title: "Confidentialité",
         description: "Quelles applications ont accès au disque, à l'écran ou au clavier\u00a0?",
@@ -169,24 +212,30 @@ export const fr = {
         title: "Signatures",
         description: "Identifiez l'éditeur d'une application et détectez une modification.",
       },
+      metadata: {
+        title: "Métadonnées",
+        description:
+          "Créez des copies de vos photos sans position GPS, appareil ni auteur, avant de les partager.",
+      },
       quarantine: {
         title: "Historique et quarantaine",
-        description: "Restaurez une suppression et retrouvez l'origine d'un téléchargement.",
+        description:
+          "Restaurez une suppression, annulez un changement système et retrouvez l'origine d'un téléchargement.",
       },
       monitoring: {
         title: "Dans la barre des menus",
         description:
-          "Propose un nettoyage quand vous supprimez une application, et rappelle les projets inactifs une fois par semaine au plus.",
+          "Nucleus propose un nettoyage quand vous supprimez une application, et rappelle les projets inactifs une fois par semaine au plus.",
       },
       terminal: {
         title: "Dans le terminal",
         description:
-          "La commande nucleus analyse et nettoie votre Mac, avec les mêmes protections que l'application.",
+          "La commande nucleus reprend l'essentiel des outils, avec les mêmes protections que l'application.",
       },
-      languages: {
-        title: "En français et en anglais",
+      personalization: {
+        title: "À votre façon",
         description:
-          "L'application, la commande et les notes de version suivent la langue de votre Mac, ou celle que vous choisissez.",
+          "En français ou en anglais, en clair ou en sombre, avec les seules rubriques qui vous servent. Nucleus s'ouvre réduit au démarrage du Mac.",
       },
     } satisfies Record<FeatureId, TitledText>,
   },
@@ -201,9 +250,9 @@ export const fr = {
           "Rien n'est supprimé sans votre accord. Un mode simulation montre le résultat sans rien modifier.",
       },
       trash: {
-        title: "La Corbeille d'abord",
+        title: "Un retour en arrière",
         description:
-          "Vos fichiers y sont déplacés et se restaurent depuis l'historique, tant qu'elle n'est pas vidée.",
+          "Vos fichiers vont dans la Corbeille et se restaurent tant qu'elle n'est pas vidée. Avant de changer un fichier système, Nucleus en garde une copie.",
       },
       verification: {
         title: "Deux vérifications",
@@ -225,7 +274,7 @@ export const fr = {
       },
     } satisfies Record<GuaranteeId, TitledText>,
     exception:
-      "Quelques exceptions\u00a0: ce que nettoient Homebrew et Docker, les simulateurs et les instantanés Time Machine sont supprimés définitivement. Nucleus vous prévient avant.",
+      "Quelques exceptions\u00a0: ce que nettoient Homebrew, Docker et Podman, les simulateurs et les instantanés Time Machine sont supprimés définitivement. Nucleus vous prévient avant.",
   },
   installation: {
     title: "Installé en une minute",
@@ -260,12 +309,22 @@ export const fr = {
       {
         question: "Puis-je récupérer un fichier supprimé par erreur\u00a0?",
         answer:
-          "Oui, tant que la Corbeille n'est pas vidée. L'historique de Nucleus garde la trace de chaque suppression et remet les fichiers à leur place. En revanche, ce que nettoient Homebrew et Docker, les simulateurs et les instantanés Time Machine sont supprimés définitivement.",
+          "Oui, tant que la Corbeille n'est pas vidée. L'historique de Nucleus garde la trace de chaque suppression et remet les fichiers à leur place. En revanche, ce que nettoient Homebrew, Docker et Podman, les simulateurs et les instantanés Time Machine sont supprimés définitivement.",
       },
       {
         question: "Nucleus peut-il supprimer mon code\u00a0?",
         answer:
           "Dans vos projets, il ne propose que les dossiers node_modules, .venv, target et .build. Il faut un fichier de verrouillage pour les recréer, et Git ne doit pas les suivre. Rien n'est coché d'avance, et tout passe par la Corbeille.",
+      },
+      {
+        question: "Comment les doublons sont-ils reconnus\u00a0?",
+        answer:
+          "Nucleus compare le contenu entier des fichiers, jamais leur nom. Dans chaque groupe, un exemplaire est verrouillé et vérifié juste avant la suppression des autres. Vous choisissez lequel garder, et rien n'est coché d'avance.",
+      },
+      {
+        question: "Nucleus modifie-t-il des fichiers système\u00a0?",
+        answer:
+          "Seulement le fichier hosts et vos propres agents de démarrage, à votre demande. Une copie est gardée avant chaque changement, que vous pouvez annuler depuis l'historique.",
       },
       {
         question: "Pourquoi macOS bloque-t-il la première ouverture\u00a0?",
@@ -278,7 +337,7 @@ export const fr = {
           "Non, toutes les autorisations sont facultatives. Cet accès sert à nettoyer les conteneurs d'applications et à lire les autorisations que vous avez accordées. Sans lui, le reste fonctionne normalement.",
       },
       {
-        question: "Faut-il avoir Homebrew, Docker ou Xcode\u00a0?",
+        question: "Faut-il avoir Homebrew, Docker, Podman ou Xcode\u00a0?",
         answer: "Non. S'ils sont absents, seules leurs fonctions sont indisponibles.",
       },
       {

@@ -1,7 +1,10 @@
 import {
   BadgeCheck,
+  BatteryMedium,
   Boxes,
   Camera,
+  Copy,
+  Cpu,
   FileCog,
   Files,
   FileText,
@@ -9,8 +12,11 @@ import {
   FolderSearch,
   Hand,
   HardDrive,
-  Languages,
+  ImageOff,
+  KeyRound,
+  LayoutDashboard,
   LayoutGrid,
+  ListTree,
   Network,
   Package,
   PanelTop,
@@ -18,6 +24,7 @@ import {
   Puzzle,
   RotateCcwClock,
   Search,
+  SlidersHorizontal,
   SquareTerminal,
   Workflow,
 } from "@lucide/astro";
@@ -32,10 +39,12 @@ export const applicationFeatures = [
 export const featureGroups = [
   {
     id: "storage",
-    screenshot: "storage",
+    screenshot: "map",
     features: [
+      { id: "diskMap", icon: LayoutDashboard },
       { id: "caches", icon: HardDrive },
       { id: "projects", icon: FolderCode },
+      { id: "duplicates", icon: Copy },
       { id: "largeFiles", icon: Files },
       { id: "snapshots", icon: Camera },
     ],
@@ -44,8 +53,10 @@ export const featureGroups = [
     id: "system",
     screenshot: "network",
     features: [
-      { id: "network", icon: Network },
       { id: "startup", icon: Power },
+      { id: "processes", icon: Cpu },
+      { id: "network", icon: Network },
+      { id: "battery", icon: BatteryMedium },
       { id: "extensions", icon: Puzzle },
       { id: "spotlight", icon: Search },
     ],
@@ -61,11 +72,21 @@ export const featureGroups = [
     ],
   },
   {
+    id: "development",
+    screenshot: "environment",
+    features: [
+      { id: "environment", icon: SquareTerminal },
+      { id: "hosts", icon: ListTree },
+      { id: "keys", icon: KeyRound },
+    ],
+  },
+  {
     id: "audit",
     screenshot: "signatures",
     features: [
       { id: "privacy", icon: Hand },
       { id: "signatures", icon: BadgeCheck },
+      { id: "metadata", icon: ImageOff },
       { id: "quarantine", icon: RotateCcwClock },
     ],
   },
@@ -78,7 +99,7 @@ export const featureGroups = [
 export const everydayFeatures = [
   { id: "monitoring", icon: PanelTop },
   { id: "terminal", icon: SquareTerminal },
-  { id: "languages", icon: Languages },
+  { id: "personalization", icon: SlidersHorizontal },
 ] as const;
 
 export type FeatureGroupId = (typeof featureGroups)[number]["id"];

@@ -62,14 +62,14 @@ export const en: typeof fr = {
       "A single native application, with no subscription. The command line remains an option.",
     groups: {
       storage: {
-        title: "Disk space",
+        title: "Storage",
         description: "See what takes up space, then get it back without losing anything useful.",
         screenshot:
-          "The project dependencies Nucleus can clean, with their size and the date the project was last modified",
+          "The disk map: each folder is a rectangle, and the more space it takes up, the larger it is",
       },
       system: {
         title: "System and network",
-        description: "Take back control of what launches, installs itself and connects.",
+        description: "Take back control of what launches, uses resources and connects.",
         screenshot:
           "The programs using a port, with a button to stop them and those of macOS protected",
       },
@@ -77,6 +77,12 @@ export const en: typeof fr = {
         title: "Homebrew",
         description: "The macOS package manager, with a clear interface.",
         screenshot: "The Homebrew packages that depend on openssl, shown as a tree",
+      },
+      development: {
+        title: "Development",
+        description: "Your working environment, finally readable.",
+        screenshot:
+          "The folders in PATH and the file that adds each one, including a missing folder and a duplicate",
       },
       audit: {
         title: "Security and audit",
@@ -101,35 +107,55 @@ export const en: typeof fr = {
       startup: {
         title: "Startup items",
         description:
-          "See who published what launches in the background, disable it and get notified of new items.",
+          "See who published what launches in the background and when, disable it and get notified of new items.",
+      },
+      processes: {
+        title: "Active processes",
+        description:
+          "Find what is using the processor, memory or disk, and stop a program that is stuck.",
+      },
+      battery: {
+        title: "Battery and sleep",
+        description:
+          "Follow the wear of the battery and see which applications prevent your Mac from sleeping.",
       },
       extensions: {
         title: "Extensions and fonts",
         description:
           "See the modules added to Finder, Safari or the system, and the duplicate fonts.",
       },
+      diskMap: {
+        title: "Disk map",
+        description:
+          "Spot at a glance what fills a folder or the whole disk, then open each folder to look inside.",
+      },
       caches: {
         title: "Caches",
-        description: "Clean the caches of your applications, Xcode, npm, pip, Cargo, Gradle or Docker.",
+        description:
+          "Clean the caches of your applications, Xcode, npm, pip, Cargo, Gradle, Docker or Podman.",
       },
       projects: {
         title: "Project dependencies",
         description:
           "Find the node_modules, .venv, target and .build folders that your tools can recreate.",
       },
+      duplicates: {
+        title: "Duplicates",
+        description: "Find identical files, even renamed ones. One copy is always kept.",
+      },
       largeFiles: {
         title: "Large files",
         description: "Spot anything over 100 MB on the Desktop, in Downloads and in Movies.",
       },
       snapshots: {
-        title: "Simulators and Time Machine",
+        title: "Old versions",
         description:
-          "Delete old Xcode simulators and the Time Machine snapshots kept on your Mac.",
+          "Delete Xcode simulators, the Node and Python versions you no longer use and Time Machine snapshots.",
       },
       network: {
         title: "Ports and connections",
         description:
-          "Find the program using a port, stop it and see which servers your applications are connected to.",
+          "Find and stop the program using a port, and see which servers your applications are connected to.",
       },
       spotlight: {
         title: "Spotlight",
@@ -151,6 +177,20 @@ export const en: typeof fr = {
         title: "Profiles",
         description: "Export a Brewfile and get your software back on another Mac.",
       },
+      environment: {
+        title: "Environment",
+        description: "Check the PATH of your terminal and find the file that sets each variable.",
+      },
+      hosts: {
+        title: "Hosts file",
+        description:
+          "Turn names on or off in one click, one by one or by profile, without editing the file.",
+      },
+      keys: {
+        title: "Keys and certificates",
+        description:
+          "Spot weak or badly protected SSH keys, and the certificates that are about to expire.",
+      },
       privacy: {
         title: "Privacy",
         description: "Which applications can access the disk, the screen or the keyboard?",
@@ -159,24 +199,30 @@ export const en: typeof fr = {
         title: "Signatures",
         description: "Identify an application's developer and detect any modification.",
       },
+      metadata: {
+        title: "Metadata",
+        description:
+          "Make copies of your photos without GPS location, device or author before you share them.",
+      },
       quarantine: {
         title: "History and quarantine",
-        description: "Restore a deletion and find out where a download came from.",
+        description:
+          "Restore a deletion, undo a system change and find out where a download came from.",
       },
       monitoring: {
         title: "In the menu bar",
         description:
-          "Offers a cleanup when you delete an application, and reminds you of inactive projects once a week at most.",
+          "Nucleus offers a cleanup when you delete an application, and reminds you of inactive projects once a week at most.",
       },
       terminal: {
         title: "In the terminal",
         description:
-          "The nucleus command scans and cleans your Mac, with the same protections as the application.",
+          "The nucleus command covers most of the tools, with the same protections as the application.",
       },
-      languages: {
-        title: "In English and French",
+      personalization: {
+        title: "The way you like it",
         description:
-          "The application, the command and the release notes follow the language of your Mac, or the one you choose.",
+          "In English or French, light or dark, with only the sections you use. Nucleus opens minimized when your Mac starts.",
       },
     },
   },
@@ -191,9 +237,9 @@ export const en: typeof fr = {
           "Nothing is deleted without your approval. A simulation mode shows the result without changing anything.",
       },
       trash: {
-        title: "Trash first",
+        title: "A way back",
         description:
-          "Your files are moved there and can be restored from the history until it is emptied.",
+          "Your files go to the Trash and can be restored until it is emptied. Before changing a system file, Nucleus keeps a copy of it.",
       },
       verification: {
         title: "Two checks",
@@ -215,7 +261,7 @@ export const en: typeof fr = {
       },
     },
     exception:
-      "A few exceptions: what Homebrew and Docker clean up, simulators and Time Machine snapshots are permanently deleted. Nucleus warns you first.",
+      "A few exceptions: what Homebrew, Docker and Podman clean up, simulators and Time Machine snapshots are permanently deleted. Nucleus warns you first.",
   },
   installation: {
     title: "Installed in a minute",
@@ -249,12 +295,22 @@ export const en: typeof fr = {
       {
         question: "Can I recover a file deleted by mistake?",
         answer:
-          "Yes, as long as the Trash has not been emptied. The history keeps a record of every deletion and puts the files back in place. However, what Homebrew and Docker clean up, simulators and Time Machine snapshots are permanently deleted.",
+          "Yes, as long as the Trash has not been emptied. The history keeps a record of every deletion and puts the files back in place. However, what Homebrew, Docker and Podman clean up, simulators and Time Machine snapshots are permanently deleted.",
       },
       {
         question: "Can Nucleus delete my code?",
         answer:
           "In your projects, it only offers the node_modules, .venv, target and .build folders. There must be a lockfile to recreate them, and Git must not track them. Nothing is selected by default, and everything goes through the Trash.",
+      },
+      {
+        question: "How are duplicates recognized?",
+        answer:
+          "Nucleus compares the full contents of files, never their names. In each group, one copy is locked and checked right before the others are deleted. You choose which one to keep, and nothing is selected by default.",
+      },
+      {
+        question: "Does Nucleus change system files?",
+        answer:
+          "Only the hosts file and your own launch agents, at your request. A copy is kept before every change, which you can undo from the history.",
       },
       {
         question: "Why does macOS block the first launch?",
@@ -267,7 +323,7 @@ export const en: typeof fr = {
           "No, every permission is optional. This one is used to clean application containers and to read the permissions you have granted. Without it, everything else works normally.",
       },
       {
-        question: "Do I need Homebrew, Docker or Xcode?",
+        question: "Do I need Homebrew, Docker, Podman or Xcode?",
         answer: "No. If they are missing, only their features are unavailable.",
       },
       {
