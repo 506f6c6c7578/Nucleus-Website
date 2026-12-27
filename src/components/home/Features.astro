@@ -11,6 +11,8 @@ interface Props {
   locale: Locale;
 }
 
+const MIN_CENTERED_FEATURES = 6;
+
 const { locale } = Astro.props;
 const { title, description, groups } = ui[locale].features;
 ---
@@ -19,29 +21,70 @@ const { title, description, groups } = ui[locale].features;
   <FeatureCards features={applicationFeatures} locale={locale} class="mt-14" />
   <div class="mt-20 flex flex-col gap-20 lg:mt-28 lg:gap-28">
     {
-      featureGroups.map(({ id, screenshot, features }) => (
-        <div class="group grid items-center gap-10 lg:grid-cols-[5fr_7fr] lg:gap-16 lg:even:grid-cols-[7fr_5fr]">
-          <div class="lg:group-even:order-last" data-reveal>
-            <h3 class="text-2xl font-bold tracking-tight sm:text-3xl">{groups[id].title}</h3>
-            <p class="mt-3 text-lg text-pretty text-muted-foreground">{groups[id].description}</p>
-            <ul class="mt-8 flex flex-col gap-6">
-              {features.map((feature) => (
-                <li>
-                  <FeatureItem {...feature} locale={locale} headingLevel="h4" />
-                </li>
-              ))}
-            </ul>
+      featureGroups.map(({ id, screenshot, features }) => {
+        const isCentered = features.length >= MIN_CENTERED_FEATURES;
+
+        return (
+          <div
+            class:list={[
+              "group grid gap-10",
+              isCentered
+                ? "lg:grid-rows-[repeat(4,auto)] lg:gap-y-12"
+                : "items-center lg:grid-cols-[5fr_7fr] lg:gap-16 lg:even:grid-cols-[7fr_5fr]",
+            ]}
+          >
+            <div
+              class:list={
+                isCentered
+                  ? "lg:col-start-1 lg:row-span-4 lg:row-start-1 lg:grid lg:grid-rows-subgrid"
+                  : "lg:group-even:order-last"
+              }
+              data-reveal
+            >
+              <div class:list={{ "lg:max-w-3xl": isCentered }}>
+                <h3 class="text-2xl font-bold tracking-tight sm:text-3xl">{groups[id].title}</h3>
+                <p class="mt-3 text-lg text-pretty text-muted-foreground">
+                  {groups[id].description}
+                </p>
+              </div>
+              <ul
+                class:list={[
+                  "mt-8 flex flex-col gap-6",
+                  isCentered &&
+                    "lg:row-span-3 lg:mt-0 lg:grid lg:auto-cols-fr lg:grid-rows-subgrid lg:gap-x-8 lg:gap-y-12",
+                ]}
+              >
+                {features.map((feature, index) => (
+                  <li
+                    class:list={[
+                      isCentered && (index < features.length / 2 ? "lg:row-start-1" : "lg:row-start-3"),
+                    ]}
+                  >
+                    <FeatureItem
+                      {...feature}
+                      locale={locale}
+                      headingLevel="h4"
+                      class={isCentered ? "lg:flex-col" : undefined}
+                    />
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div class:list={{ "lg:col-start-1 lg:row-start-3": isCentered }} data-reveal>
+              <Screenshot
+                id={screenshot}
+                locale={locale}
+                alt={groups[id].screenshot}
+                sizes={
+                  isCentered
+                    ? "(min-width: 1152px) 1104px, calc(100vw - 48px)"
+                    : "(min-width: 1152px) 610px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
+                }
+              />
+            </div>
           </div>
-          <div data-reveal>
-            <Screenshot
-              id={screenshot}
-              locale={locale}
-              alt={groups[id].screenshot}
-              sizes="(min-width: 1152px) 610px, (min-width: 1024px) 55vw, calc(100vw - 48px)"
-            />
-          </div>
-        </div>
-      ))
+        );
+      })
     }
   </div>
   <FeatureCards features={everydayFeatures} locale={locale} class="mt-20 lg:mt-28" />
