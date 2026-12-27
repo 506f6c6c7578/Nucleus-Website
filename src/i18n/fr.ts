@@ -220,7 +220,7 @@ export const fr = {
       quarantine: {
         title: "Historique et quarantaine",
         description:
-          "Restaurez une suppression, annulez un changement système et retrouvez l'origine d'un téléchargement.",
+          "Restaurez une suppression, annulez un changement système, relisez le journal complet et retrouvez l'origine d'un téléchargement.",
       },
       monitoring: {
         title: "Dans la barre des menus",

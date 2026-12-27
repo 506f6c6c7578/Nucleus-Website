@@ -207,7 +207,7 @@ export const en: typeof fr = {
       quarantine: {
         title: "History and quarantine",
         description:
-          "Restore a deletion, undo a system change and find out where a download came from.",
+          "Restore a deletion, undo a system change, read the complete log and find out where a download came from.",
       },
       monitoring: {
         title: "In the menu bar",
