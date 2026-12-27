@@ -61,6 +61,13 @@ export const en: typeof fr = {
     description:
       "A single native application, with no subscription. The command line remains an option.",
     groups: {
+      review: {
+        title: "Overview and protection",
+        description:
+          "See at a glance what deserves your attention. Facts and a link to the right page, with no grade and no needless alert.",
+        screenshot:
+          "The Nucleus overview: the available space, the active protections and what to review",
+      },
       storage: {
         title: "Storage",
         description: "See what takes up space, then get it back without losing anything useful.",
@@ -91,6 +98,25 @@ export const en: typeof fr = {
       },
     },
     items: {
+      overview: {
+        title: "Overview",
+        description:
+          "A home page brings together the available space, the updates and what to review, without changing anything.",
+      },
+      protection: {
+        title: "Mac protection",
+        description:
+          "Check FileVault, SIP, Gatekeeper, the firewall or updates, and open the right setting in one click.",
+      },
+      compatibility: {
+        title: "Compatibility",
+        description:
+          "Find the software built for Intel Macs, which macOS\u00a028 will barely support anymore.",
+      },
+      crashes: {
+        title: "Crashes",
+        description: "See which applications crash, when, why and how often.",
+      },
       uninstaller: {
         title: "Uninstaller",
         description: "Removes an application and the files it left behind.",
@@ -147,10 +173,19 @@ export const en: typeof fr = {
         title: "Large files",
         description: "Spot anything over 100 MB on the Desktop, in Downloads and in Movies.",
       },
-      snapshots: {
-        title: "Old versions",
+      models: {
+        title: "AI models",
         description:
-          "Delete Xcode simulators, the Node and Python versions you no longer use and Time Machine snapshots.",
+          "Measure the space taken by Hugging Face, LM Studio and Ollama models, then remove those you no longer use.",
+      },
+      versions: {
+        title: "Old versions",
+        description: "Delete Xcode simulators and the Node and Python versions you no longer use.",
+      },
+      backups: {
+        title: "Backups",
+        description:
+          "Delete Time Machine snapshots, exclude the folders that can be recreated and see the size of iPhone and iPad backups.",
       },
       network: {
         title: "Ports and connections",
@@ -176,6 +211,11 @@ export const en: typeof fr = {
       profiles: {
         title: "Profiles",
         description: "Export a Brewfile and get your software back on another Mac.",
+      },
+      repositories: {
+        title: "Git repositories",
+        description:
+          "Find the changes and commits that only exist on this Mac, without contacting any server.",
       },
       environment: {
         title: "Environment",
@@ -320,7 +360,7 @@ export const en: typeof fr = {
       {
         question: "Do I have to give it Full Disk Access?",
         answer:
-          "No, every permission is optional. This one is used to clean application containers and to read the permissions you have granted. Without it, everything else works normally.",
+          "No, every permission is optional. This one is used to clean application containers, to read the permissions you have granted and to measure iPhone and iPad backups. Without it, everything else works normally.",
       },
       {
         question: "Do I need Homebrew, Docker, Podman or Xcode?",

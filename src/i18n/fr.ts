@@ -70,6 +70,13 @@ export const fr = {
     description:
       "Une seule application native, sans abonnement. La ligne de commande reste une option.",
     groups: {
+      review: {
+        title: "Bilan et protection",
+        description:
+          "Voyez en un coup d'œil ce qui mérite votre attention. Des faits et un lien vers la bonne page, sans note ni alerte inutile.",
+        screenshot:
+          "Le bilan de Nucleus\u00a0: la place disponible, les protections actives et les points à examiner",
+      },
       storage: {
         title: "Stockage",
         description: "Voyez ce qui prend de la place, puis récupérez-la sans rien perdre d'utile.",
@@ -101,6 +108,25 @@ export const fr = {
       },
     } satisfies Record<FeatureGroupId, TitledText & { screenshot: string }>,
     items: {
+      overview: {
+        title: "Bilan",
+        description:
+          "Une page d'accueil réunit la place disponible, les mises à jour et les points à examiner, sans rien modifier.",
+      },
+      protection: {
+        title: "Protection du Mac",
+        description:
+          "Vérifiez FileVault, SIP, Gatekeeper, le coupe-feu ou les mises à jour, et ouvrez le bon réglage en un clic.",
+      },
+      compatibility: {
+        title: "Compatibilité",
+        description:
+          "Repérez les logiciels conçus pour les Mac Intel, que macOS\u00a028 ne prendra presque plus en charge.",
+      },
+      crashes: {
+        title: "Plantages",
+        description: "Voyez quelles applications plantent, quand, pourquoi et à quelle fréquence.",
+      },
       uninstaller: {
         title: "Désinstalleur",
         description: "Supprime une application et les fichiers qu'elle a laissés derrière elle.",
@@ -159,10 +185,20 @@ export const fr = {
         description:
           "Repérez ce qui dépasse 100\u00a0Mo sur le Bureau, dans Téléchargements et dans Vidéos.",
       },
-      snapshots: {
+      models: {
+        title: "Modèles d'IA",
+        description:
+          "Mesurez la place prise par les modèles de Hugging Face, LM Studio et Ollama, puis retirez ceux qui ne servent plus.",
+      },
+      versions: {
         title: "Anciennes versions",
         description:
-          "Supprimez les simulateurs Xcode, les versions de Node et Python qui ne servent plus et les instantanés Time Machine.",
+          "Supprimez les simulateurs Xcode et les versions de Node et Python qui ne servent plus.",
+      },
+      backups: {
+        title: "Sauvegardes",
+        description:
+          "Supprimez les instantanés Time Machine, excluez les dossiers recréables et voyez la taille des sauvegardes d'iPhone et d'iPad.",
       },
       network: {
         title: "Ports et connexions",
@@ -188,6 +224,11 @@ export const fr = {
       profiles: {
         title: "Profils",
         description: "Exportez un Brewfile et retrouvez vos logiciels sur un autre Mac.",
+      },
+      repositories: {
+        title: "Dépôts Git",
+        description:
+          "Retrouvez les modifications et les commits qui n'existent que sur ce Mac, sans contacter de serveur.",
       },
       environment: {
         title: "Environnement",
@@ -334,7 +375,7 @@ export const fr = {
       {
         question: "Dois-je lui donner l'accès complet au disque\u00a0?",
         answer:
-          "Non, toutes les autorisations sont facultatives. Cet accès sert à nettoyer les conteneurs d'applications et à lire les autorisations que vous avez accordées. Sans lui, le reste fonctionne normalement.",
+          "Non, toutes les autorisations sont facultatives. Cet accès sert à nettoyer les conteneurs d'applications, à lire les autorisations que vous avez accordées et à mesurer les sauvegardes d'iPhone et d'iPad. Sans lui, le reste fonctionne normalement.",
       },
       {
         question: "Faut-il avoir Homebrew, Docker, Podman ou Xcode\u00a0?",

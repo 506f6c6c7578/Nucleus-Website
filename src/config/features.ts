@@ -1,19 +1,24 @@
 import {
+  Activity,
+  Archive,
   BadgeCheck,
   BatteryMedium,
   Boxes,
-  Camera,
+  BrainCircuit,
   Copy,
   Cpu,
   FileCog,
   Files,
   FileText,
   FolderCode,
+  FolderGit2,
   FolderSearch,
+  Gauge,
   Hand,
   HardDrive,
   ImageOff,
   KeyRound,
+  Layers,
   LayoutDashboard,
   LayoutGrid,
   ListTree,
@@ -24,8 +29,10 @@ import {
   Puzzle,
   RotateCcwClock,
   Search,
+  ShieldCheck,
   SlidersHorizontal,
   SquareTerminal,
+  TriangleAlert,
   Workflow,
 } from "@lucide/astro";
 import type { ScreenshotId } from "@/config/screenshots";
@@ -38,6 +45,16 @@ export const applicationFeatures = [
 
 export const featureGroups = [
   {
+    id: "review",
+    screenshot: "overview",
+    features: [
+      { id: "overview", icon: Gauge },
+      { id: "protection", icon: ShieldCheck },
+      { id: "compatibility", icon: Cpu },
+      { id: "crashes", icon: TriangleAlert },
+    ],
+  },
+  {
     id: "storage",
     screenshot: "map",
     features: [
@@ -46,7 +63,9 @@ export const featureGroups = [
       { id: "projects", icon: FolderCode },
       { id: "duplicates", icon: Copy },
       { id: "largeFiles", icon: Files },
-      { id: "snapshots", icon: Camera },
+      { id: "models", icon: BrainCircuit },
+      { id: "versions", icon: Layers },
+      { id: "backups", icon: Archive },
     ],
   },
   {
@@ -54,7 +73,7 @@ export const featureGroups = [
     screenshot: "network",
     features: [
       { id: "startup", icon: Power },
-      { id: "processes", icon: Cpu },
+      { id: "processes", icon: Activity },
       { id: "network", icon: Network },
       { id: "battery", icon: BatteryMedium },
       { id: "extensions", icon: Puzzle },
@@ -75,6 +94,7 @@ export const featureGroups = [
     id: "development",
     screenshot: "environment",
     features: [
+      { id: "repositories", icon: FolderGit2 },
       { id: "environment", icon: SquareTerminal },
       { id: "hosts", icon: ListTree },
       { id: "keys", icon: KeyRound },

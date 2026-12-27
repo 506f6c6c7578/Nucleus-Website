@@ -7,6 +7,7 @@ const images = import.meta.glob<ImageMetadata>("/src/assets/screenshots/**/*.png
 });
 
 export type ScreenshotId =
+  | "overview"
   | "uninstall"
   | "map"
   | "network"
