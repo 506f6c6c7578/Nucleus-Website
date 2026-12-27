@@ -89,7 +89,7 @@ export const en: typeof fr = {
         title: "Development",
         description: "Your working environment, finally readable.",
         screenshot:
-          "The folders in PATH and the file that adds each one, including a missing folder and a duplicate",
+          "The folders in PATH and the file that adds each one, with a button to remove a missing folder and a duplicate",
       },
       audit: {
         title: "Security and audit",
@@ -219,7 +219,8 @@ export const en: typeof fr = {
       },
       environment: {
         title: "Environment",
-        description: "Check the PATH of your terminal and find the file that sets each variable.",
+        description:
+          "Check the PATH of your terminal, remove missing or duplicate folders and find the file that sets each variable.",
       },
       hosts: {
         title: "Hosts file",
@@ -350,7 +351,7 @@ export const en: typeof fr = {
       {
         question: "Does Nucleus change system files?",
         answer:
-          "Only the hosts file and your own launch agents, at your request. A copy is kept before every change, which you can undo from the history.",
+          "Only the hosts file, your own launch agents and, in your terminal files, a line that adds a missing or duplicate folder to the PATH. Nothing changes unless you ask. A copy is kept before every change, which you can undo from the history.",
       },
       {
         question: "Why does macOS block the first launch?",

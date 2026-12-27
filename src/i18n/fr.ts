@@ -98,7 +98,7 @@ export const fr = {
         title: "Développement",
         description: "Votre environnement de travail, enfin lisible.",
         screenshot:
-          "Les dossiers du PATH et le fichier qui ajoute chacun, dont un dossier introuvable et un doublon",
+          "Les dossiers du PATH et le fichier qui ajoute chacun, avec un bouton pour retirer un dossier introuvable et un doublon",
       },
       audit: {
         title: "Sécurité et audit",
@@ -233,7 +233,7 @@ export const fr = {
       environment: {
         title: "Environnement",
         description:
-          "Vérifiez le PATH de votre terminal et trouvez le fichier qui définit chaque variable.",
+          "Vérifiez le PATH de votre terminal, retirez les dossiers introuvables ou en double et trouvez le fichier qui définit chaque variable.",
       },
       hosts: {
         title: "Fichier hosts",
@@ -365,7 +365,7 @@ export const fr = {
       {
         question: "Nucleus modifie-t-il des fichiers système\u00a0?",
         answer:
-          "Seulement le fichier hosts et vos propres agents de démarrage, à votre demande. Une copie est gardée avant chaque changement, que vous pouvez annuler depuis l'historique.",
+          "Seulement le fichier hosts, vos propres agents de démarrage et, dans vos fichiers de terminal, une ligne qui ajoute au PATH un dossier introuvable ou en double. Rien ne change sans votre demande. Une copie est gardée avant chaque changement, que vous pouvez annuler depuis l'historique.",
       },
       {
         question: "Pourquoi macOS bloque-t-il la première ouverture\u00a0?",
