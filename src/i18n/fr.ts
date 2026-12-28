@@ -209,6 +209,10 @@ export const fr = {
         title: "Spotlight",
         description: "Reconstruisez l'index d'un disque quand la recherche oublie des fichiers.",
       },
+      keyboardCleaning: {
+        title: "Nettoyage du clavier",
+        description: "Bloquez le clavier, le trackpad et la souris, écrans noirs, le temps de nettoyer votre Mac.",
+      },
       packages: {
         title: "Paquets et casks",
         description: "Installez, mettez à jour et désinstallez en quelques clics.",

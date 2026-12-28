@@ -17,6 +17,7 @@ import {
   Hand,
   HardDrive,
   ImageOff,
+  Keyboard,
   KeyRound,
   Layers,
   LayoutDashboard,
@@ -78,6 +79,7 @@ export const featureGroups = [
       { id: "battery", icon: BatteryMedium },
       { id: "extensions", icon: Puzzle },
       { id: "spotlight", icon: Search },
+      { id: "keyboardCleaning", icon: Keyboard },
     ],
   },
   {

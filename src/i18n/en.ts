@@ -196,6 +196,10 @@ export const en: typeof fr = {
         title: "Spotlight",
         description: "Rebuild the index of a disk when search misses files.",
       },
+      keyboardCleaning: {
+        title: "Keyboard Cleaning",
+        description: "Block the keyboard, trackpad and mouse, with black screens, while you clean your Mac.",
+      },
       packages: {
         title: "Packages and casks",
         description: "Install, update and uninstall in a few clicks.",
