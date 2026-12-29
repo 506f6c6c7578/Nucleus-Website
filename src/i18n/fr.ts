@@ -275,7 +275,7 @@ export const fr = {
       metadata: {
         title: "Métadonnées",
         description:
-          "Créez des copies de vos photos sans position GPS, appareil ni auteur, avant de les partager.",
+          "Créez des copies de vos photos et de vos PDF sans position GPS, appareil, auteur ni titre, avant de les partager.",
       },
       quarantine: {
         title: "Historique et quarantaine",

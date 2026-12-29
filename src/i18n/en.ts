@@ -262,7 +262,7 @@ export const en: typeof fr = {
       metadata: {
         title: "Metadata",
         description:
-          "Make copies of your photos without GPS location, device or author before you share them.",
+          "Make copies of your photos and PDFs without GPS location, device, author or title before you share them.",
       },
       quarantine: {
         title: "History and quarantine",
