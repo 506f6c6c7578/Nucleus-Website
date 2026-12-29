@@ -7,6 +7,7 @@ import {
   BrainCircuit,
   ChartPie,
   ClipboardList,
+  Container,
   Copy,
   Cpu,
   FileCog,
@@ -101,6 +102,7 @@ export const featureGroups = [
     screenshot: "environment",
     features: [
       { id: "repositories", icon: FolderGit2 },
+      { id: "containers", icon: Container },
       { id: "environment", icon: SquareTerminal },
       { id: "hosts", icon: ListTree },
       { id: "keys", icon: KeyRound },

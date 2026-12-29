@@ -101,7 +101,7 @@ export const en: typeof fr = {
       overview: {
         title: "Overview",
         description:
-          "A home page brings together the available space, the updates, the latest operations and what to review, without changing anything.",
+          "A home page brings together the available space, the updates, the latest operations and what to review. Ignore what you already know: it comes back if things change.",
       },
       protection: {
         title: "Mac protection",
@@ -158,7 +158,7 @@ export const en: typeof fr = {
       storageSummary: {
         title: "Disk summary",
         description:
-          "See what fills your disk, what can be recreated and, if you turn it on, how the available space changes.",
+          "See what fills your disk, what can be recreated and what the last cleanup really freed.",
       },
       diskMap: {
         title: "Disk map",
@@ -198,9 +198,9 @@ export const en: typeof fr = {
           "Delete Time Machine snapshots, exclude the folders that can be recreated and see the size of iPhone and iPad backups.",
       },
       network: {
-        title: "Ports and connections",
+        title: "Ports, connections and DNS",
         description:
-          "Find and stop the program using a port, and see which servers your applications are connected to.",
+          "Find and stop the program using a port, see which servers your applications are connected to and test your DNS servers.",
       },
       spotlight: {
         title: "Spotlight",
@@ -230,6 +230,11 @@ export const en: typeof fr = {
         title: "Git repositories",
         description:
           "Find the changes and commits that only exist on this Mac, without contacting any server.",
+      },
+      containers: {
+        title: "Containers",
+        description:
+          "See the state of your Docker and Podman containers and read their latest messages, without changing anything.",
       },
       environment: {
         title: "Environment",
@@ -265,14 +270,14 @@ export const en: typeof fr = {
           "Restore a deletion, undo a system change, read the complete log and find out where a download came from.",
       },
       monitoring: {
-        title: "In the menu bar",
+        title: "Menu bar and Finder",
         description:
-          "Nucleus offers a cleanup when you delete an application, and reminds you of inactive projects once a week at most.",
+          "Keep an eye on the space, the memory and new findings of the Overview. In Finder, a right click uninstalls an application or removes metadata.",
       },
       terminal: {
         title: "In the terminal",
         description:
-          "The nucleus command covers most of the tools, with the same protections as the application.",
+          "The nucleus command covers most of the tools, with the same protections as the application. The --json option is there for your scripts.",
       },
       personalization: {
         title: "The way you like it",
@@ -312,7 +317,7 @@ export const en: typeof fr = {
       privacy: {
         title: "No data collected",
         description:
-          "No account, no statistics. Nucleus contacts GitHub for its updates, and your DNS server if you show the domains of connections.",
+          "No account, no statistics. Nucleus contacts GitHub for its updates, and your DNS servers if you show the domains of connections or run a DNS test.",
       },
     },
     exception:

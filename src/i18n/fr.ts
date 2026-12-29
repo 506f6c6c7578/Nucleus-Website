@@ -111,7 +111,7 @@ export const fr = {
       overview: {
         title: "Bilan",
         description:
-          "Une page d'accueil réunit la place disponible, les mises à jour, les dernières opérations et les points à examiner, sans rien modifier.",
+          "Une page d'accueil réunit la place disponible, les mises à jour, les dernières opérations et les points à examiner. Ignorez ceux que vous connaissez\u00a0: ils reviennent si la situation change.",
       },
       protection: {
         title: "Protection du Mac",
@@ -168,7 +168,7 @@ export const fr = {
       storageSummary: {
         title: "Résumé du disque",
         description:
-          "Voyez ce qui occupe votre disque, ce qui peut être recréé et, si vous l'activez, l'évolution de la place disponible.",
+          "Voyez ce qui occupe votre disque, ce qui peut être recréé et ce que le dernier nettoyage a vraiment libéré.",
       },
       diskMap: {
         title: "Carte du disque",
@@ -211,9 +211,9 @@ export const fr = {
           "Supprimez les instantanés Time Machine, excluez les dossiers recréables et voyez la taille des sauvegardes d'iPhone et d'iPad.",
       },
       network: {
-        title: "Ports et connexions",
+        title: "Ports, connexions et DNS",
         description:
-          "Trouvez et arrêtez le programme qui occupe un port, et voyez à quels serveurs vos applications sont connectées.",
+          "Trouvez et arrêtez le programme qui occupe un port, voyez à quels serveurs vos applications sont connectées et testez vos serveurs DNS.",
       },
       spotlight: {
         title: "Spotlight",
@@ -243,6 +243,11 @@ export const fr = {
         title: "Dépôts Git",
         description:
           "Retrouvez les modifications et les commits qui n'existent que sur ce Mac, sans contacter de serveur.",
+      },
+      containers: {
+        title: "Conteneurs",
+        description:
+          "Voyez l'état de vos conteneurs Docker et Podman et lisez leurs derniers messages, sans rien y changer.",
       },
       environment: {
         title: "Environnement",
@@ -278,14 +283,14 @@ export const fr = {
           "Restaurez une suppression, annulez un changement système, relisez le journal complet et retrouvez l'origine d'un téléchargement.",
       },
       monitoring: {
-        title: "Dans la barre des menus",
+        title: "Barre des menus et Finder",
         description:
-          "Nucleus propose un nettoyage quand vous supprimez une application, et rappelle les projets inactifs une fois par semaine au plus.",
+          "Gardez un œil sur la place, la mémoire et les nouveaux points du Bilan. Dans le Finder, un clic droit désinstalle une application ou retire des métadonnées.",
       },
       terminal: {
         title: "Dans le terminal",
         description:
-          "La commande nucleus reprend l'essentiel des outils, avec les mêmes protections que l'application.",
+          "La commande nucleus reprend l'essentiel des outils, avec les mêmes protections que l'application. L'option --json sert à vos scripts.",
       },
       personalization: {
         title: "À votre façon",
@@ -325,7 +330,7 @@ export const fr = {
       privacy: {
         title: "Aucune donnée collectée",
         description:
-          "Pas de compte, pas de statistiques. Nucleus contacte GitHub pour ses mises à jour, et votre serveur DNS si vous affichez les domaines des connexions.",
+          "Pas de compte, pas de statistiques. Nucleus contacte GitHub pour ses mises à jour, et vos serveurs DNS si vous affichez les domaines des connexions ou lancez un test DNS.",
       },
     } satisfies Record<GuaranteeId, TitledText>,
     exception:
