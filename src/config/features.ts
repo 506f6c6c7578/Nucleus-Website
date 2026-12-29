@@ -5,6 +5,8 @@ import {
   BatteryMedium,
   Boxes,
   BrainCircuit,
+  ChartPie,
+  ClipboardList,
   Copy,
   Cpu,
   FileCog,
@@ -53,12 +55,14 @@ export const featureGroups = [
       { id: "protection", icon: ShieldCheck },
       { id: "compatibility", icon: Cpu },
       { id: "crashes", icon: TriangleAlert },
+      { id: "diagnostics", icon: ClipboardList },
     ],
   },
   {
     id: "storage",
     screenshot: "map",
     features: [
+      { id: "storageSummary", icon: ChartPie },
       { id: "diskMap", icon: LayoutDashboard },
       { id: "caches", icon: HardDrive },
       { id: "projects", icon: FolderCode },

@@ -66,7 +66,7 @@ export const en: typeof fr = {
         description:
           "See at a glance what deserves your attention. Facts and a link to the right page, with no grade and no needless alert.",
         screenshot:
-          "The Nucleus overview: the available space, the active protections and what to review",
+          "The Nucleus overview: the available space, the protections, the recent activity and what to review",
       },
       storage: {
         title: "Storage",
@@ -94,19 +94,19 @@ export const en: typeof fr = {
       audit: {
         title: "Security and audit",
         description: "Know who you trust. Permissions and signatures are read, never changed.",
-        screenshot: "The list of applications with their developer and signature status",
+        screenshot: "The list of applications with their developer, their signature status and a button to open their sheet",
       },
     },
     items: {
       overview: {
         title: "Overview",
         description:
-          "A home page brings together the available space, the updates and what to review, without changing anything.",
+          "A home page brings together the available space, the updates, the latest operations and what to review, without changing anything.",
       },
       protection: {
         title: "Mac protection",
         description:
-          "Check FileVault, SIP, Gatekeeper, the firewall or updates, and open the right setting in one click.",
+          "Check FileVault, SIP, Gatekeeper, the firewall or updates, and open the right setting or the explanation from Apple.",
       },
       compatibility: {
         title: "Compatibility",
@@ -116,6 +116,11 @@ export const en: typeof fr = {
       crashes: {
         title: "Crashes",
         description: "See which applications crash, when, why and how often.",
+      },
+      diagnostics: {
+        title: "Diagnostic report",
+        description:
+          "Prepare a summary without any application or file name to ask for help. You read it in full, and Nucleus does not send it.",
       },
       uninstaller: {
         title: "Uninstaller",
@@ -149,6 +154,11 @@ export const en: typeof fr = {
         title: "Extensions and fonts",
         description:
           "See the modules added to Finder, Safari or the system, and the duplicate fonts.",
+      },
+      storageSummary: {
+        title: "Disk summary",
+        description:
+          "See what fills your disk, what can be recreated and, if you turn it on, how the available space changes.",
       },
       diskMap: {
         title: "Disk map",
@@ -242,7 +252,7 @@ export const en: typeof fr = {
       },
       signatures: {
         title: "Signatures",
-        description: "Identify an application's developer and detect any modification.",
+        description: "Identify an application's developer, detect any modification and find its origin and access in one sheet.",
       },
       metadata: {
         title: "Metadata",

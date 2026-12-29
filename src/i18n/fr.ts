@@ -75,7 +75,7 @@ export const fr = {
         description:
           "Voyez en un coup d'œil ce qui mérite votre attention. Des faits et un lien vers la bonne page, sans note ni alerte inutile.",
         screenshot:
-          "Le bilan de Nucleus\u00a0: la place disponible, les protections actives et les points à examiner",
+          "Le bilan de Nucleus\u00a0: la place disponible, les protections, l'activité récente et les points à examiner",
       },
       storage: {
         title: "Stockage",
@@ -104,19 +104,19 @@ export const fr = {
         title: "Sécurité et audit",
         description:
           "Sachez à qui vous faites confiance. Autorisations et signatures sont lues, jamais modifiées.",
-        screenshot: "La liste des applications avec leur éditeur et l'état de leur signature",
+        screenshot: "La liste des applications avec leur éditeur, l'état de leur signature et un bouton pour ouvrir leur fiche",
       },
     } satisfies Record<FeatureGroupId, TitledText & { screenshot: string }>,
     items: {
       overview: {
         title: "Bilan",
         description:
-          "Une page d'accueil réunit la place disponible, les mises à jour et les points à examiner, sans rien modifier.",
+          "Une page d'accueil réunit la place disponible, les mises à jour, les dernières opérations et les points à examiner, sans rien modifier.",
       },
       protection: {
         title: "Protection du Mac",
         description:
-          "Vérifiez FileVault, SIP, Gatekeeper, le coupe-feu ou les mises à jour, et ouvrez le bon réglage en un clic.",
+          "Vérifiez FileVault, SIP, Gatekeeper, le coupe-feu ou les mises à jour, et ouvrez le bon réglage ou l'explication d'Apple.",
       },
       compatibility: {
         title: "Compatibilité",
@@ -126,6 +126,11 @@ export const fr = {
       crashes: {
         title: "Plantages",
         description: "Voyez quelles applications plantent, quand, pourquoi et à quelle fréquence.",
+      },
+      diagnostics: {
+        title: "Diagnostic à partager",
+        description:
+          "Préparez un résumé sans aucun nom d'application ni de fichier pour demander de l'aide. Vous le lisez en entier, et Nucleus ne l'envoie pas.",
       },
       uninstaller: {
         title: "Désinstalleur",
@@ -159,6 +164,11 @@ export const fr = {
         title: "Extensions et polices",
         description:
           "Voyez les modules ajoutés au Finder, à Safari ou au système, et les polices en double.",
+      },
+      storageSummary: {
+        title: "Résumé du disque",
+        description:
+          "Voyez ce qui occupe votre disque, ce qui peut être recréé et, si vous l'activez, l'évolution de la place disponible.",
       },
       diskMap: {
         title: "Carte du disque",
@@ -255,7 +265,7 @@ export const fr = {
       },
       signatures: {
         title: "Signatures",
-        description: "Identifiez l'éditeur d'une application et détectez une modification.",
+        description: "Identifiez l'éditeur d'une application, détectez une modification et retrouvez son origine et ses accès dans une fiche.",
       },
       metadata: {
         title: "Métadonnées",
