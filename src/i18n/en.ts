@@ -179,6 +179,11 @@ export const en: typeof fr = {
         title: "Duplicates",
         description: "Find identical files, even renamed ones. One copy is always kept.",
       },
+      archives: {
+        title: "Archives",
+        description:
+          "Open, check and extract ZIP, 7z, RAR or tar files. Create your own too, with a password or in several parts.",
+      },
       largeFiles: {
         title: "Large files",
         description: "Spot anything over 100 MB on the Desktop, in Downloads and in Movies.",
@@ -272,7 +277,7 @@ export const en: typeof fr = {
       monitoring: {
         title: "Menu bar and Finder",
         description:
-          "Keep an eye on the space, the memory and new findings of the Overview. In Finder, a right click uninstalls an application or removes metadata.",
+          "Keep an eye on the space, the memory and new findings of the Overview. In Finder, uninstall an application, compress, extract or remove metadata.",
       },
       terminal: {
         title: "In the terminal",
@@ -366,6 +371,11 @@ export const en: typeof fr = {
         question: "How are duplicates recognized?",
         answer:
           "Nucleus compares the full contents of files, never their names. In each group, one copy is locked and checked right before the others are deleted. You choose which one to keep, and nothing is selected by default.",
+      },
+      {
+        question: "Which archives can Nucleus open and create?",
+        answer:
+          "It opens ZIP, 7z, RAR, tar, gzip, bzip2, xz, zstd, ISO, CAB and other files. It creates ZIP, 7z and tar archives, but not RAR, a format reserved for its publisher. Extraction runs without network access and never replaces a file.",
       },
       {
         question: "Does Nucleus change system files?",

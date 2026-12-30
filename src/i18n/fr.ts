@@ -190,6 +190,11 @@ export const fr = {
         description:
           "Retrouvez les fichiers identiques, même renommés. Un exemplaire est toujours conservé.",
       },
+      archives: {
+        title: "Archives",
+        description:
+          "Ouvrez, vérifiez et extrayez les fichiers ZIP, 7z, RAR ou tar. Créez-en aussi, avec un mot de passe ou en plusieurs parties.",
+      },
       largeFiles: {
         title: "Gros fichiers",
         description:
@@ -285,7 +290,7 @@ export const fr = {
       monitoring: {
         title: "Barre des menus et Finder",
         description:
-          "Gardez un œil sur la place, la mémoire et les nouveaux points du Bilan. Dans le Finder, un clic droit désinstalle une application ou retire des métadonnées.",
+          "Gardez un œil sur la place, la mémoire et les nouveaux points du Bilan. Dans le Finder, désinstallez une application, compressez, extrayez ou retirez des métadonnées.",
       },
       terminal: {
         title: "Dans le terminal",
@@ -380,6 +385,11 @@ export const fr = {
         question: "Comment les doublons sont-ils reconnus\u00a0?",
         answer:
           "Nucleus compare le contenu entier des fichiers, jamais leur nom. Dans chaque groupe, un exemplaire est verrouillé et vérifié juste avant la suppression des autres. Vous choisissez lequel garder, et rien n'est coché d'avance.",
+      },
+      {
+        question: "Quelles archives Nucleus peut-il ouvrir et créer\u00a0?",
+        answer:
+          "Il ouvre les fichiers ZIP, 7z, RAR, tar, gzip, bzip2, xz, zstd, ISO, CAB et d'autres. Il crée des archives ZIP, 7z et tar, mais pas de RAR, un format réservé à son éditeur. L'extraction se fait sans accès au réseau et ne remplace jamais un fichier.",
       },
       {
         question: "Nucleus modifie-t-il des fichiers système\u00a0?",
