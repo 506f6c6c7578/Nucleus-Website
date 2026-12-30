@@ -230,7 +230,8 @@ export const fr = {
       },
       packages: {
         title: "Paquets et casks",
-        description: "Installez, mettez à jour et désinstallez en quelques clics.",
+        description:
+          "Installez, mettez à jour et désinstallez en quelques clics. Nucleus peut chercher les nouvelles versions pour vous et vous prévenir, sans rien installer.",
       },
       dependencies: {
         title: "Dépendances",
@@ -335,7 +336,7 @@ export const fr = {
       privacy: {
         title: "Aucune donnée collectée",
         description:
-          "Pas de compte, pas de statistiques. Nucleus contacte GitHub pour ses mises à jour, et vos serveurs DNS si vous affichez les domaines des connexions ou lancez un test DNS.",
+          "Pas de compte, pas de statistiques. Nucleus contacte GitHub pour ses mises à jour, et vos serveurs DNS si vous affichez les domaines des connexions ou lancez un test DNS. Homebrew utilise sa propre connexion, quand vous le demandez ou selon la fréquence que vous choisissez.",
       },
     } satisfies Record<GuaranteeId, TitledText>,
     exception:

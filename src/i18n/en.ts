@@ -217,7 +217,8 @@ export const en: typeof fr = {
       },
       packages: {
         title: "Packages and casks",
-        description: "Install, update and uninstall in a few clicks.",
+        description:
+          "Install, update and uninstall in a few clicks. Nucleus can look for new versions for you and let you know, without installing anything.",
       },
       dependencies: {
         title: "Dependencies",
@@ -322,7 +323,7 @@ export const en: typeof fr = {
       privacy: {
         title: "No data collected",
         description:
-          "No account, no statistics. Nucleus contacts GitHub for its updates, and your DNS servers if you show the domains of connections or run a DNS test.",
+          "No account, no statistics. Nucleus contacts GitHub for its updates, and your DNS servers if you show the domains of connections or run a DNS test. Homebrew uses its own connection, when you ask for it or as often as you choose.",
       },
     },
     exception:
